@@ -1,0 +1,354 @@
+{% extends 'base.html' %}
+
+{% block title %}PDF Splitter{% endblock %}
+
+{% block content %}
+<h1>PDF Splitter</h1>
+<p style="margin-bottom: 1.5rem; color: #666;">Upload a PDF to split it into individual pages or JPEG images.</p>
+
+<div class="error" id="error"></div>
+
+<form id="uploadForm">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="pdf_file">Select PDF File</label>
+        <input type="file" name="pdf_file" id="pdf_file" accept=".pdf" required>
+    </div>
+    <button type="submit" id="uploadBtn">Upload & Preview</button>
+</form>
+
+<div class="loading" id="loading">
+    Processing... Please wait.
+</div>
+
+<div id="previewSection" style="display: none;">
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <span id="pageCount">0 pages</span>
+            <button type="button" id="redoBtn" class="btn-secondary" disabled>↩ Redo</button>
+        </div>
+        <div class="toolbar-right">
+            <select name="output_format" id="output_format">
+                <option value="pdf">PDF Pages</option>
+                <option value="jpeg">JPEG Images</option>
+                <option value="pptx">PowerPoint</option>
+            </select>
+            <button type="button" id="downloadBtn">Download</button>
+        </div>
+    </div>
+
+    <p class="hint">Drag pages to reorder. Click × to remove.</p>
+
+    <div id="pagesGrid" class="pages-grid"></div>
+</div>
+
+<style>
+    .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: #f5f5f5;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .toolbar-left, .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    .btn-secondary:hover:not(:disabled) {
+        background: #5a6268;
+    }
+    .btn-secondary:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+    .hint {
+        color: #888;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    .pages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+        min-height: 200px;
+    }
+    .page-card {
+        position: relative;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 0.5rem;
+        background: white;
+        cursor: grab;
+        transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .page-card:hover {
+        border-color: #4dabf7;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .page-card.dragging {
+        opacity: 0.5;
+        transform: scale(1.05);
+        cursor: grabbing;
+    }
+    .page-card.drag-over {
+        border-color: #4dabf7;
+        border-style: dashed;
+    }
+    .page-card img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        display: block;
+    }
+    .page-label {
+        text-align: center;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        color: #666;
+    }
+    .remove-btn {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        min-height: 24px;
+        border-radius: 50%;
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 0;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.15s;
+        box-sizing: border-box;
+    }
+    .page-card:hover .remove-btn {
+        opacity: 1;
+    }
+    .remove-btn:hover {
+        background: #c82333;
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const state = {
+    pages: [],
+    history: [],
+    csrfToken: '{{ csrf_token }}'
+};
+
+function updateUI() {
+    const grid = document.getElementById('pagesGrid');
+    const pageCount = document.getElementById('pageCount');
+    const redoBtn = document.getElementById('redoBtn');
+
+    pageCount.textContent = `${state.pages.length} pages`;
+    redoBtn.disabled = state.history.length === 0;
+
+    grid.innerHTML = '';
+    state.pages.forEach((page, idx) => {
+        const card = document.createElement('div');
+        card.className = 'page-card';
+        card.draggable = true;
+        card.dataset.idx = idx;
+
+        card.innerHTML = `
+            <button class="remove-btn" title="Remove page">×</button>
+            <img src="${page.thumbnail}" alt="${page.label}">
+            <div class="page-label">${page.label}</div>
+        `;
+
+        // Remove button
+        card.querySelector('.remove-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            removePage(idx);
+        });
+
+        // Drag events
+        card.addEventListener('dragstart', handleDragStart);
+        card.addEventListener('dragend', handleDragEnd);
+        card.addEventListener('dragover', handleDragOver);
+        card.addEventListener('dragleave', handleDragLeave);
+        card.addEventListener('drop', handleDrop);
+
+        grid.appendChild(card);
+    });
+}
+
+let draggedIdx = null;
+
+function handleDragStart(e) {
+    draggedIdx = parseInt(e.target.closest('.page-card').dataset.idx);
+    e.target.closest('.page-card').classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+}
+
+function handleDragEnd(e) {
+    e.target.closest('.page-card').classList.remove('dragging');
+    document.querySelectorAll('.page-card').forEach(c => c.classList.remove('drag-over'));
+    draggedIdx = null;
+}
+
+function handleDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    const card = e.target.closest('.page-card');
+    if (card && parseInt(card.dataset.idx) !== draggedIdx) {
+        card.classList.add('drag-over');
+    }
+}
+
+function handleDragLeave(e) {
+    e.target.closest('.page-card')?.classList.remove('drag-over');
+}
+
+function handleDrop(e) {
+    e.preventDefault();
+    const card = e.target.closest('.page-card');
+    if (!card) return;
+
+    const dropIdx = parseInt(card.dataset.idx);
+    if (draggedIdx === null || draggedIdx === dropIdx) return;
+
+    // Save state for redo
+    state.history.push(JSON.parse(JSON.stringify(state.pages)));
+
+    // Reorder
+    const [moved] = state.pages.splice(draggedIdx, 1);
+    state.pages.splice(dropIdx, 0, moved);
+
+    updateUI();
+}
+
+function removePage(idx) {
+    // Save state for redo
+    state.history.push(JSON.parse(JSON.stringify(state.pages)));
+    state.pages.splice(idx, 1);
+    updateUI();
+}
+
+function redo() {
+    if (state.history.length === 0) return;
+    state.pages = state.history.pop();
+    updateUI();
+}
+
+document.getElementById('redoBtn').addEventListener('click', redo);
+
+document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const errorDiv = document.getElementById('error');
+    const loadingDiv = document.getElementById('loading');
+    const uploadBtn = document.getElementById('uploadBtn');
+
+    errorDiv.style.display = 'none';
+    loadingDiv.style.display = 'block';
+    uploadBtn.disabled = true;
+
+    try {
+        const response = await fetch('{% url "pdf_preview" %}', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'An error occurred');
+        }
+
+        state.pages = data.pages;
+        state.history = [];
+
+        document.getElementById('previewSection').style.display = 'block';
+
+        updateUI();
+    } catch (error) {
+        errorDiv.textContent = error.message;
+        errorDiv.style.display = 'block';
+    } finally {
+        loadingDiv.style.display = 'none';
+        uploadBtn.disabled = false;
+    }
+});
+
+document.getElementById('downloadBtn').addEventListener('click', async function() {
+    const errorDiv = document.getElementById('error');
+    const loadingDiv = document.getElementById('loading');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    if (state.pages.length === 0) {
+        errorDiv.textContent = 'No pages to download';
+        errorDiv.style.display = 'block';
+        return;
+    }
+
+    errorDiv.style.display = 'none';
+    loadingDiv.style.display = 'block';
+    downloadBtn.disabled = true;
+
+    try {
+        const response = await fetch('{% url "pdf_download" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': state.csrfToken
+            },
+            body: JSON.stringify({
+                page_order: state.pages.map(p => p.index),
+                output_format: document.getElementById('output_format').value
+            })
+        });
+
+        if (!response.ok) {
+            const data = await response.json();
+            throw new Error(data.error || 'An error occurred');
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const contentDisposition = response.headers.get('Content-Disposition');
+        const filenameMatch = contentDisposition?.match(/filename="(.+?)"/);
+        const format = document.getElementById('output_format').value;
+        a.download = filenameMatch ? filenameMatch[1] : (format === 'pptx' ? 'presentation.pptx' : 'split.zip');
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        a.remove();
+    } catch (error) {
+        errorDiv.textContent = error.message;
+        errorDiv.style.display = 'block';
+    } finally {
+        loadingDiv.style.display = 'none';
+        downloadBtn.disabled = false;
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,258 @@
+"""Views for PDF splitter and PowerPoint builder."""
+
+import io
+import json
+import zipfile
+import tempfile
+import base64
+import os
+from pathlib import Path
+
+from django.shortcuts import render
+from django.http import HttpResponse, JsonResponse
+from django.views.decorators.http import require_http_methods
+from django.views.decorators.csrf import csrf_exempt
+
+import fitz  # PyMuPDF
+from pptx import Presentation
+from pptx.util import Inches
+
+
+def index(request):
+    """Home page with links to tools."""
+    return render(request, 'index.html')
+
+
+def pdf_splitter(request):
+    """PDF splitter page."""
+    return render(request, 'pdf_splitter.html')
+
+
+@require_http_methods(["POST"])
+def pdf_preview(request):
+    """Generate thumbnail previews for PDF pages."""
+    pdf_file = request.FILES.get('pdf_file')
+
+    if not pdf_file:
+        return JsonResponse({'error': 'No PDF file provided'}, status=400)
+
+    if not pdf_file.name.lower().endswith('.pdf'):
+        return JsonResponse({'error': 'File must be a PDF'}, status=400)
+
+    try:
+        pdf_bytes = pdf_file.read()
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+        pages = []
+        for page_num in range(len(doc)):
+            page = doc[page_num]
+            # Create thumbnail (0.3 scale for preview)
+            mat = fitz.Matrix(0.3, 0.3)
+            pix = page.get_pixmap(matrix=mat)
+            img_bytes = pix.tobytes("jpeg")
+            img_base64 = base64.b64encode(img_bytes).decode('utf-8')
+            pages.append({
+                'index': page_num,
+                'thumbnail': f'data:image/jpeg;base64,{img_base64}',
+                'label': f'Page {page_num + 1}'
+            })
+
+        doc.close()
+
+        # Store PDF in session as base64 for later download
+        pdf_base64 = base64.b64encode(pdf_bytes).decode('utf-8')
+        request.session['pdf_data'] = pdf_base64
+        request.session['pdf_name'] = Path(pdf_file.name).stem
+
+        return JsonResponse({'pages': pages, 'total': len(pages)})
+
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+@require_http_methods(["POST"])
+def pdf_download(request):
+    """Download split PDF with custom page order."""
+    try:
+        data = json.loads(request.body)
+        page_order = data.get('page_order', [])
+        output_format = data.get('output_format', 'pdf')
+
+        pdf_base64 = request.session.get('pdf_data')
+        base_name = request.session.get('pdf_name', 'document')
+
+        if not pdf_base64:
+            return JsonResponse({'error': 'No PDF in session. Please upload again.'}, status=400)
+
+        if not page_order:
+            return JsonResponse({'error': 'No pages selected'}, status=400)
+
+        pdf_bytes = base64.b64decode(pdf_base64)
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+        if output_format == 'pptx':
+            # Export to PowerPoint
+            prs = Presentation()
+            prs.slide_width = Inches(13.333)  # 16:9 aspect ratio
+            prs.slide_height = Inches(7.5)
+            blank_layout = prs.slide_layouts[6]
+
+            slide_width = prs.slide_width
+            slide_height = prs.slide_height
+
+            with tempfile.TemporaryDirectory() as temp_dir:
+                for i, page_idx in enumerate(page_order):
+                    if page_idx < 0 or page_idx >= len(doc):
+                        continue
+
+                    page = doc[page_idx]
+                    mat = fitz.Matrix(2, 2)  # 2x zoom for quality
+                    pix = page.get_pixmap(matrix=mat)
+                    img_path = os.path.join(temp_dir, f"page_{i}.jpg")
+                    pix.save(img_path)
+
+                    # Calculate dimensions preserving aspect ratio
+                    img_width = pix.width
+                    img_height = pix.height
+                    img_aspect = img_width / img_height
+                    slide_aspect = slide_width / slide_height
+
+                    if img_aspect > slide_aspect:
+                        # Image is wider than slide - fit to width
+                        width = slide_width
+                        height = int(slide_width / img_aspect)
+                    else:
+                        # Image is taller than slide - fit to height
+                        height = slide_height
+                        width = int(slide_height * img_aspect)
+
+                    # Center the image
+                    left = (slide_width - width) / 2
+                    top = (slide_height - height) / 2
+
+                    slide = prs.slides.add_slide(blank_layout)
+                    slide.shapes.add_picture(
+                        img_path,
+                        left=left,
+                        top=top,
+                        width=width,
+                        height=height
+                    )
+
+                pptx_buffer = io.BytesIO()
+                prs.save(pptx_buffer)
+                pptx_buffer.seek(0)
+
+            doc.close()
+
+            response = HttpResponse(
+                pptx_buffer.read(),
+                content_type='application/vnd.openxmlformats-officedocument.presentationml.presentation'
+            )
+            response['Content-Disposition'] = f'attachment; filename="{base_name}.pptx"'
+            return response
+
+        # ZIP output for PDF or JPEG
+        zip_buffer = io.BytesIO()
+
+        with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zip_file:
+            for i, page_idx in enumerate(page_order):
+                if page_idx < 0 or page_idx >= len(doc):
+                    continue
+
+                page = doc[page_idx]
+
+                if output_format == 'jpeg':
+                    mat = fitz.Matrix(2, 2)
+                    pix = page.get_pixmap(matrix=mat)
+                    img_bytes = pix.tobytes("jpeg")
+                    filename = f"{base_name}_page_{i + 1}.jpg"
+                    zip_file.writestr(filename, img_bytes)
+                else:
+                    new_doc = fitz.open()
+                    new_doc.insert_pdf(doc, from_page=page_idx, to_page=page_idx)
+                    pdf_bytes_out = new_doc.tobytes()
+                    new_doc.close()
+                    filename = f"{base_name}_page_{i + 1}.pdf"
+                    zip_file.writestr(filename, pdf_bytes_out)
+
+        doc.close()
+        zip_buffer.seek(0)
+
+        response = HttpResponse(zip_buffer.read(), content_type='application/zip')
+        response['Content-Disposition'] = f'attachment; filename="{base_name}_split.zip"'
+        return response
+
+    except json.JSONDecodeError:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+@require_http_methods(["GET", "POST"])
+def powerpoint_builder(request):
+    """Build PowerPoint from uploaded images."""
+    if request.method == 'GET':
+        return render(request, 'powerpoint_builder.html')
+
+    images = request.FILES.getlist('images')
+    full_slide = request.POST.get('full_slide', 'true') == 'true'
+
+    if not images:
+        return JsonResponse({'error': 'No images provided'}, status=400)
+
+    valid_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff'}
+    for img in images:
+        ext = Path(img.name).suffix.lower()
+        if ext not in valid_extensions:
+            return JsonResponse(
+                {'error': f'Invalid image format: {img.name}. Supported: JPG, PNG, GIF, BMP, TIFF'},
+                status=400
+            )
+
+    try:
+        prs = Presentation()
+        prs.slide_width = Inches(13.333)  # 16:9 aspect ratio
+        prs.slide_height = Inches(7.5)
+
+        blank_layout = prs.slide_layouts[6]  # Blank slide
+
+        # Sort images by filename
+        sorted_images = sorted(images, key=lambda x: x.name)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            for img_file in sorted_images:
+                # Save to temp file (python-pptx requires file path or file-like object)
+                temp_path = os.path.join(temp_dir, img_file.name)
+                with open(temp_path, 'wb') as f:
+                    for chunk in img_file.chunks():
+                        f.write(chunk)
+
+                slide = prs.slides.add_slide(blank_layout)
+
+                if full_slide:
+                    slide.shapes.add_picture(
+                        temp_path,
+                        left=Inches(0),
+                        top=Inches(0),
+                        width=prs.slide_width,
+                        height=prs.slide_height
+                    )
+                else:
+                    # Center image, preserving aspect ratio
+                    slide.shapes.add_picture(temp_path, left=Inches(0.5), top=Inches(0.5))
+
+            # Save to bytes
+            pptx_buffer = io.BytesIO()
+            prs.save(pptx_buffer)
+            pptx_buffer.seek(0)
+
+        response = HttpResponse(
+            pptx_buffer.read(),
+            content_type='application/vnd.openxmlformats-officedocument.presentationml.presentation'
+        )
+        response['Content-Disposition'] = 'attachment; filename="presentation.pptx"'
+        return response
+
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)

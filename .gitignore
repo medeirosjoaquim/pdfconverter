@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+media/
+sessions/
+staticfiles/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+*~
+
+# Test outputs
+*.pptx
+*.jpg
+*.jpeg
+*.png
+*.pdf
+!static/**/*.png
+!static/**/*.jpg
+
+# Docker
+.docker/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Caddy entry (reference only)
+caddy-entry.txt

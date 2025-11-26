@@ -1,0 +1,27 @@
+services:
+  topowerpoint:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      - DJANGO_SETTINGS_MODULE=topowerpoint.settings
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8085:8000"
+    networks:
+      - proxy-network
+    volumes:
+      - ./sessions:/app/sessions
+      - ./media:/app/media
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  proxy-network:
+    external: true
+    name: proxy-network

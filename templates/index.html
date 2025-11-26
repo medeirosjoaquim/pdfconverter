@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Document Tools - Home{% endblock %}
+
+{% block content %}
+<h1>Document Tools</h1>
+<p style="margin-bottom: 2rem; color: #666;">Convert and process documents with ease.</p>
+
+<div style="display: grid; gap: 1.5rem;">
+    <a href="{% url 'pdf_splitter' %}" style="text-decoration: none;">
+        <div style="padding: 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; background: #fafafa;">
+            <h2 style="color: #333; margin-bottom: 0.5rem;">PDF Splitter</h2>
+            <p style="color: #666;">Split a PDF into individual pages as PDFs or convert each page to JPEG images.</p>
+        </div>
+    </a>
+
+    <a href="{% url 'powerpoint_builder' %}" style="text-decoration: none;">
+        <div style="padding: 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; background: #fafafa;">
+            <h2 style="color: #333; margin-bottom: 0.5rem;">PowerPoint Builder</h2>
+            <p style="color: #666;">Create a PowerPoint presentation from a set of images (one image per slide).</p>
+        </div>
+    </a>
+</div>
+{% endblock %}
