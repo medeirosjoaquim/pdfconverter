@@ -1,4 +1,4 @@
-"""Views for PDF splitter and PowerPoint builder."""
+"""Views for PDF splitter, PowerPoint builder, and PDF mixer."""
 
 import io
 import json
@@ -6,6 +6,7 @@ import zipfile
 import tempfile
 import base64
 import os
+import uuid
 from pathlib import Path
 
 from django.shortcuts import render
@@ -254,5 +255,148 @@ def powerpoint_builder(request):
         response['Content-Disposition'] = 'attachment; filename="presentation.pptx"'
         return response
 
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+# PDF Mixer views
+
+def pdf_mixer(request):
+    """PDF mixer page."""
+    return render(request, 'pdf_mixer.html')
+
+
+@require_http_methods(["POST"])
+def pdf_mixer_upload(request):
+    """Upload a PDF for the mixer and return page thumbnails."""
+    pdf_file = request.FILES.get('pdf_file')
+
+    if not pdf_file:
+        return JsonResponse({'error': 'No PDF file provided'}, status=400)
+
+    if not pdf_file.name.lower().endswith('.pdf'):
+        return JsonResponse({'error': 'File must be a PDF'}, status=400)
+
+    try:
+        pdf_bytes = pdf_file.read()
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+        pages = []
+        for page_num in range(len(doc)):
+            page = doc[page_num]
+            # Create thumbnail (0.25 scale for smaller previews)
+            mat = fitz.Matrix(0.25, 0.25)
+            pix = page.get_pixmap(matrix=mat)
+            img_bytes = pix.tobytes("jpeg")
+            img_base64 = base64.b64encode(img_bytes).decode('utf-8')
+            pages.append({
+                'index': page_num,
+                'thumbnail': f'data:image/jpeg;base64,{img_base64}',
+            })
+
+        doc.close()
+
+        # Store PDF in session with unique key
+        session_key = f'mixer_pdf_{uuid.uuid4().hex[:8]}'
+        pdf_base64 = base64.b64encode(pdf_bytes).decode('utf-8')
+        request.session[session_key] = pdf_base64
+
+        return JsonResponse({
+            'pages': pages,
+            'total': len(pages),
+            'session_key': session_key
+        })
+
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+@require_http_methods(["POST"])
+def pdf_mixer_preview_page(request):
+    """Get a higher resolution preview of a specific page."""
+    try:
+        data = json.loads(request.body)
+        session_key = data.get('session_key')
+        page_index = data.get('page_index')
+
+        if not session_key or page_index is None:
+            return JsonResponse({'error': 'Missing parameters'}, status=400)
+
+        pdf_base64 = request.session.get(session_key)
+        if not pdf_base64:
+            return JsonResponse({'error': 'PDF not found in session'}, status=400)
+
+        pdf_bytes = base64.b64decode(pdf_base64)
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+        if page_index < 0 or page_index >= len(doc):
+            doc.close()
+            return JsonResponse({'error': 'Invalid page index'}, status=400)
+
+        page = doc[page_index]
+        # Higher resolution for preview (1.0 scale instead of 0.25)
+        mat = fitz.Matrix(1.0, 1.0)
+        pix = page.get_pixmap(matrix=mat)
+        img_bytes = pix.tobytes("jpeg")
+        img_base64 = base64.b64encode(img_bytes).decode('utf-8')
+
+        doc.close()
+
+        return JsonResponse({
+            'thumbnail': f'data:image/jpeg;base64,{img_base64}'
+        })
+
+    except json.JSONDecodeError:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+@require_http_methods(["POST"])
+def pdf_mixer_merge(request):
+    """Merge selected pages from multiple PDFs into a single PDF."""
+    try:
+        data = json.loads(request.body)
+        pages_to_merge = data.get('pages', [])
+
+        if not pages_to_merge:
+            return JsonResponse({'error': 'No pages selected'}, status=400)
+
+        # Create new PDF document
+        output_doc = fitz.open()
+
+        for page_info in pages_to_merge:
+            session_key = page_info.get('session_key')
+            page_index = page_info.get('page_index')
+
+            if not session_key or page_index is None:
+                continue
+
+            pdf_base64 = request.session.get(session_key)
+            if not pdf_base64:
+                continue
+
+            pdf_bytes = base64.b64decode(pdf_base64)
+            source_doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+            if 0 <= page_index < len(source_doc):
+                output_doc.insert_pdf(source_doc, from_page=page_index, to_page=page_index)
+
+            source_doc.close()
+
+        if len(output_doc) == 0:
+            output_doc.close()
+            return JsonResponse({'error': 'No valid pages to merge'}, status=400)
+
+        # Save to bytes
+        pdf_output = output_doc.tobytes()
+        output_doc.close()
+
+        response = HttpResponse(pdf_output, content_type='application/pdf')
+        response['Content-Disposition'] = 'attachment; filename="mixed_document.pdf"'
+        return response
+
+    except json.JSONDecodeError:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)

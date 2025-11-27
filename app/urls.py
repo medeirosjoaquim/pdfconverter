@@ -9,4 +9,8 @@ urlpatterns = [
     path('pdf-splitter/preview/', views.pdf_preview, name='pdf_preview'),
     path('pdf-splitter/download/', views.pdf_download, name='pdf_download'),
     path('powerpoint-builder/', views.powerpoint_builder, name='powerpoint_builder'),
+    path('pdf-mixer/', views.pdf_mixer, name='pdf_mixer'),
+    path('pdf-mixer/upload/', views.pdf_mixer_upload, name='pdf_mixer_upload'),
+    path('pdf-mixer/preview-page/', views.pdf_mixer_preview_page, name='pdf_mixer_preview_page'),
+    path('pdf-mixer/merge/', views.pdf_mixer_merge, name='pdf_mixer_merge'),
 ]

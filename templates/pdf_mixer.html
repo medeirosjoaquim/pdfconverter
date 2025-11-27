@@ -1,0 +1,1075 @@
+{% extends 'base.html' %}
+
+{% block title %}PDF Mixer{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>PDF Mixer</h1>
+    <div class="upload-section" id="uploadSection">
+        <form id="uploadForm">
+            {% csrf_token %}
+            <input type="file" name="pdf_files" id="pdf_files" accept=".pdf" multiple>
+        </form>
+    </div>
+    <div class="add-more-section" id="addMoreSection" style="display: none;">
+        <button type="button" id="addMoreBtn" class="btn-outline">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+            Add more PDFs
+        </button>
+    </div>
+</div>
+
+<div class="error" id="error"></div>
+
+<div class="loading" id="loading">
+    Processing PDFs... Please wait.
+</div>
+
+<div class="page-preview-overlay" id="pagePreviewOverlay">
+    <div class="page-preview-content">
+        <img id="previewImage" src="" alt="Page preview">
+        <div class="page-preview-info">
+            <span id="previewLabel"></span>
+            <button type="button" id="previewAddBtn">Add to Mix</button>
+        </div>
+    </div>
+</div>
+
+<div class="mixer-container" id="mixerContainer" style="display: none;">
+    <div class="source-documents" id="sourceDocuments">
+        <div class="documents-list" id="documentsList"></div>
+    </div>
+
+    <div class="remix-sidebar">
+        <div class="remix-header">
+            <h3>Mixed PDF</h3>
+            <span id="remixPageCount">0 pages</span>
+        </div>
+        <div class="remix-drop-zone" id="remixDropZone">
+            <div class="remix-placeholder" id="remixPlaceholder">
+                <svg width="32" height="32" fill="none" stroke="#475569" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                </svg>
+                <p>Drag pages here</p>
+            </div>
+            <div class="remix-pages" id="remixPages"></div>
+        </div>
+        <div class="remix-actions">
+            <button type="button" id="clearRemixBtn" class="btn-secondary">Clear</button>
+            <button type="button" id="mergeBtn" disabled>Merge & Download</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Override container for mixer page */
+    .container {
+        max-width: 1400px;
+        padding: 1rem;
+        margin: 0 auto;
+    }
+
+    /* Compact header row */
+    .page-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+    .page-header h1 {
+        margin: 0;
+        font-size: 1.4rem;
+    }
+    .upload-section, .add-more-section {
+        margin: 0;
+    }
+    #uploadForm input[type="file"] {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+        border-width: 1px;
+    }
+
+    .mixer-container {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 1rem;
+        align-items: start;
+        height: calc(100vh - 120px);
+        min-height: 400px;
+    }
+
+    /* Source documents - left column */
+    .source-documents {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        min-width: 0;
+        height: 100%;
+        overflow-y: auto;
+    }
+
+    .documents-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .document-card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .document-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #334155;
+        gap: 0.75rem;
+    }
+    .document-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+        flex: 1;
+    }
+    .document-info svg {
+        flex-shrink: 0;
+    }
+    .document-name {
+        color: #e2e8f0;
+        font-weight: 500;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .document-page-count {
+        color: #64748b;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+    }
+    .document-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+    .document-actions button {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    /* Horizontal scrolling page track */
+    .document-pages {
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .page-thumb {
+        position: relative;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 4px;
+        background: #0f172a;
+        cursor: grab;
+        transition: all 0.15s;
+        flex-shrink: 0;
+        width: 70px;
+    }
+    .page-thumb:hover {
+        border-color: #22c55e;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .page-thumb.dragging {
+        opacity: 0.5;
+        cursor: grabbing;
+    }
+    .page-thumb img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        display: block;
+    }
+    .page-thumb-label {
+        text-align: center;
+        font-size: 0.65rem;
+        color: #94a3b8;
+        margin-top: 4px;
+    }
+
+    /* Right sidebar - remix area */
+    .remix-sidebar {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .remix-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+    .remix-header h3 {
+        margin: 0;
+        color: #f1f5f9;
+        font-size: 1rem;
+    }
+    #remixPageCount {
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+
+    .remix-drop-zone {
+        flex: 1;
+        background: #0f172a;
+        border: 2px dashed #334155;
+        border-radius: 10px;
+        min-height: 200px;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+    }
+    .remix-drop-zone.drag-over {
+        border-color: #22c55e;
+        background: rgba(34, 197, 94, 0.05);
+    }
+    .remix-placeholder {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: #475569;
+        pointer-events: none;
+    }
+    .remix-placeholder p {
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+    }
+    .remix-placeholder.hidden {
+        display: none;
+    }
+
+    .remix-pages {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        overflow-y: auto;
+        max-height: 100%;
+    }
+
+    .remix-page {
+        position: relative;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 6px;
+        background: #1e293b;
+        cursor: grab;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .remix-page:hover {
+        border-color: #22c55e;
+    }
+    .remix-page.dragging {
+        opacity: 0.5;
+        cursor: grabbing;
+    }
+    .remix-page.drag-over {
+        border-color: #22c55e;
+        border-style: dashed;
+    }
+    .remix-page img {
+        width: 40px;
+        height: auto;
+        border-radius: 3px;
+        flex-shrink: 0;
+    }
+    .remix-page-info {
+        flex: 1;
+        min-width: 0;
+    }
+    .remix-page-label {
+        font-size: 0.75rem;
+        color: #e2e8f0;
+        font-weight: 500;
+    }
+    .remix-page-source {
+        font-size: 0.65rem;
+        color: #64748b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .remove-remix-btn {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #475569;
+        color: #e2e8f0;
+        border: none;
+        padding: 0;
+        font-size: 12px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.15s;
+    }
+    .remove-remix-btn:hover {
+        background: #ef4444;
+    }
+
+    .remix-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+    }
+    .remix-actions button {
+        flex: 1;
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-danger {
+        background: #ef4444;
+    }
+    .btn-danger:hover {
+        background: #dc2626;
+    }
+
+    /* Page preview overlay */
+    .page-preview-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        cursor: pointer;
+    }
+    .page-preview-overlay.visible {
+        display: flex;
+    }
+    .page-preview-content {
+        background: #1e293b;
+        border-radius: 12px;
+        padding: 1rem;
+        max-width: 90vw;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: default;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .page-preview-content img {
+        max-width: 100%;
+        max-height: calc(90vh - 100px);
+        border-radius: 8px;
+        object-fit: contain;
+    }
+    .page-preview-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1rem;
+        width: 100%;
+        padding-top: 1rem;
+        border-top: 1px solid #334155;
+    }
+    .page-preview-info span {
+        color: #94a3b8;
+        font-size: 0.9rem;
+    }
+    #previewAddBtn {
+        padding: 0.5rem 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+        .mixer-container {
+            grid-template-columns: 1fr 280px;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        .container {
+            padding: 0.75rem;
+        }
+        .page-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.75rem;
+        }
+        .page-header h1 {
+            font-size: 1.2rem;
+        }
+        #uploadForm input[type="file"] {
+            width: 100%;
+        }
+        .mixer-container {
+            grid-template-columns: 1fr;
+            height: auto;
+            gap: 0.75rem;
+        }
+        .source-documents {
+            height: auto;
+            max-height: none;
+            overflow-y: visible;
+        }
+        .document-card {
+            border-radius: 8px;
+        }
+        .document-header {
+            padding: 0.5rem 0.75rem;
+            flex-wrap: wrap;
+        }
+        .document-info {
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+        .document-actions {
+            width: 100%;
+            justify-content: flex-end;
+        }
+        .document-pages {
+            padding: 0.5rem;
+            gap: 0.4rem;
+        }
+        .page-thumb {
+            width: 60px;
+        }
+        .remix-sidebar {
+            height: auto;
+            min-height: 250px;
+            border-radius: 8px;
+            position: sticky;
+            bottom: 0;
+            top: auto;
+        }
+        .remix-drop-zone {
+            min-height: 150px;
+        }
+        .remix-pages {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .remix-page {
+            width: calc(50% - 0.25rem);
+            flex-direction: column;
+            text-align: center;
+            padding: 0.5rem;
+        }
+        .remix-page img {
+            width: 50px;
+            margin: 0 auto;
+        }
+        .remix-page-info {
+            margin-top: 0.25rem;
+        }
+        .remix-actions {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .remix-actions button {
+            width: 100%;
+        }
+        .page-preview-overlay {
+            padding: 0.5rem;
+        }
+        .page-preview-content {
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+        .page-preview-info {
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: center;
+        }
+        #previewAddBtn {
+            width: 100%;
+        }
+    }
+
+    /* Small mobile */
+    @media (max-width: 400px) {
+        .page-header h1 {
+            font-size: 1.1rem;
+        }
+        .page-thumb {
+            width: 50px;
+        }
+        .remix-page {
+            width: 100%;
+            flex-direction: row;
+            text-align: left;
+        }
+        .remix-page img {
+            width: 40px;
+            margin: 0;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const state = {
+    documents: [],  // Array of {id, name, pages: [{index, thumbnail}]}
+    remixPages: [], // Array of {docId, pageIndex, thumbnail, docName}
+    csrfToken: '{{ csrf_token }}',
+    nextDocId: 0,
+    previewPage: null  // Current page being previewed
+};
+
+// Page preview functionality
+const previewOverlay = document.getElementById('pagePreviewOverlay');
+const previewImage = document.getElementById('previewImage');
+const previewLabel = document.getElementById('previewLabel');
+const previewAddBtn = document.getElementById('previewAddBtn');
+
+let longPressTimer = null;
+const LONG_PRESS_DURATION = 500;
+
+async function showPreview(docId, pageIndex, thumbnail, docName) {
+    state.previewPage = { docId, pageIndex, thumbnail, docName };
+    // Show low-res thumbnail first
+    previewImage.src = thumbnail;
+    previewLabel.textContent = `${docName} - Page ${pageIndex + 1}`;
+    previewOverlay.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+
+    // Fetch higher resolution preview
+    const doc = state.documents.find(d => d.id === docId);
+    if (doc) {
+        try {
+            const response = await fetch('{% url "pdf_mixer_preview_page" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': state.csrfToken
+                },
+                body: JSON.stringify({
+                    session_key: doc.sessionKey,
+                    page_index: pageIndex
+                })
+            });
+            const data = await response.json();
+            if (response.ok && data.thumbnail) {
+                // Only update if preview is still open for same page
+                if (state.previewPage &&
+                    state.previewPage.docId === docId &&
+                    state.previewPage.pageIndex === pageIndex) {
+                    previewImage.src = data.thumbnail;
+                }
+            }
+        } catch (e) {
+            // Keep showing low-res thumbnail on error
+        }
+    }
+}
+
+function hidePreview() {
+    previewOverlay.classList.remove('visible');
+    document.body.style.overflow = '';
+    state.previewPage = null;
+}
+
+// Close preview when clicking overlay background
+previewOverlay.addEventListener('click', (e) => {
+    if (e.target === previewOverlay) {
+        hidePreview();
+    }
+});
+
+// Close preview with Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && previewOverlay.classList.contains('visible')) {
+        hidePreview();
+    }
+});
+
+// Add to mix from preview
+previewAddBtn.addEventListener('click', () => {
+    if (state.previewPage) {
+        const { docId, pageIndex, thumbnail, docName } = state.previewPage;
+        const doc = state.documents.find(d => d.id === docId);
+        if (doc) {
+            state.remixPages.push({
+                docId,
+                pageIndex,
+                thumbnail,
+                docName,
+                sessionKey: doc.sessionKey
+            });
+            renderRemixPages();
+        }
+        hidePreview();
+    }
+});
+
+function setupPagePreviewEvents(element, docId, pageIndex, thumbnail, docName) {
+    // Click to preview (desktop)
+    element.addEventListener('click', (e) => {
+        // Don't show preview if we're dragging
+        if (element.classList.contains('dragging')) return;
+        showPreview(docId, pageIndex, thumbnail, docName);
+    });
+
+    // Long press to preview (mobile)
+    element.addEventListener('touchstart', (e) => {
+        longPressTimer = setTimeout(() => {
+            showPreview(docId, pageIndex, thumbnail, docName);
+        }, LONG_PRESS_DURATION);
+    }, { passive: true });
+
+    element.addEventListener('touchend', () => {
+        clearTimeout(longPressTimer);
+    });
+
+    element.addEventListener('touchmove', () => {
+        clearTimeout(longPressTimer);
+    });
+}
+
+function updateUploadUI() {
+    const uploadSection = document.getElementById('uploadSection');
+    const addMoreSection = document.getElementById('addMoreSection');
+
+    if (state.documents.length > 0) {
+        uploadSection.style.display = 'none';
+        addMoreSection.style.display = 'block';
+    } else {
+        uploadSection.style.display = 'block';
+        addMoreSection.style.display = 'none';
+    }
+}
+
+// Add more PDFs button - triggers file input
+document.getElementById('addMoreBtn').addEventListener('click', () => {
+    document.getElementById('pdf_files').click();
+});
+
+// Handle file selection - auto-upload when files are selected
+document.getElementById('pdf_files').addEventListener('change', async function(e) {
+    if (this.files.length > 0) {
+        await uploadFiles(this.files);
+        this.value = '';
+    }
+});
+
+// Shared upload function
+async function uploadFiles(files) {
+    if (files.length === 0) {
+        showError('Please select at least one PDF file');
+        return;
+    }
+
+    const errorDiv = document.getElementById('error');
+    const loadingDiv = document.getElementById('loading');
+    const addMoreBtn = document.getElementById('addMoreBtn');
+
+    errorDiv.style.display = 'none';
+    loadingDiv.style.display = 'block';
+    addMoreBtn.disabled = true;
+
+    try {
+        for (const file of files) {
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                throw new Error(`${file.name} is not a PDF file`);
+            }
+
+            const formData = new FormData();
+            formData.append('pdf_file', file);
+            formData.append('csrfmiddlewaretoken', state.csrfToken);
+
+            const response = await fetch('{% url "pdf_mixer_upload" %}', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to process PDF');
+            }
+
+            // Add document to state
+            state.documents.push({
+                id: state.nextDocId++,
+                name: file.name,
+                sessionKey: data.session_key,
+                pages: data.pages
+            });
+        }
+
+        // Show mixer container and update upload UI
+        document.getElementById('mixerContainer').style.display = 'grid';
+        updateUploadUI();
+
+        // Update UI
+        renderDocuments();
+
+    } catch (error) {
+        showError(error.message);
+    } finally {
+        loadingDiv.style.display = 'none';
+        addMoreBtn.disabled = false;
+    }
+}
+
+function showError(message) {
+    const errorDiv = document.getElementById('error');
+    errorDiv.textContent = message;
+    errorDiv.style.display = 'block';
+}
+
+function renderDocuments() {
+    const container = document.getElementById('documentsList');
+    container.innerHTML = '';
+
+    state.documents.forEach(doc => {
+        const docCard = document.createElement('div');
+        docCard.className = 'document-card';
+        docCard.innerHTML = `
+            <div class="document-header">
+                <div class="document-info">
+                    <svg width="16" height="16" fill="none" stroke="#22c55e" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    <span class="document-name">${escapeHtml(doc.name)}</span>
+                    <span class="document-page-count">${doc.pages.length} pg</span>
+                </div>
+                <div class="document-actions">
+                    <button type="button" class="btn-secondary" onclick="addAllPages(${doc.id})">Add All</button>
+                    <button type="button" class="btn-secondary btn-danger" onclick="removeDocument(${doc.id})">Remove</button>
+                </div>
+            </div>
+            <div class="document-pages" id="doc-pages-${doc.id}"></div>
+        `;
+        container.appendChild(docCard);
+
+        // Add page thumbnails
+        const pagesContainer = document.getElementById(`doc-pages-${doc.id}`);
+        doc.pages.forEach((page, idx) => {
+            const pageThumb = document.createElement('div');
+            pageThumb.className = 'page-thumb';
+            pageThumb.draggable = true;
+            pageThumb.dataset.docId = doc.id;
+            pageThumb.dataset.pageIndex = idx;
+            pageThumb.innerHTML = `
+                <img src="${page.thumbnail}" alt="Page ${idx + 1}">
+                <div class="page-thumb-label">${idx + 1}</div>
+            `;
+
+            pageThumb.addEventListener('dragstart', handleSourceDragStart);
+            pageThumb.addEventListener('dragend', handleDragEnd);
+
+            // Setup click/long-press preview
+            setupPagePreviewEvents(pageThumb, doc.id, idx, page.thumbnail, doc.name);
+
+            pagesContainer.appendChild(pageThumb);
+        });
+    });
+}
+
+function addAllPages(docId) {
+    const doc = state.documents.find(d => d.id === docId);
+    if (!doc) return;
+
+    doc.pages.forEach((page, idx) => {
+        state.remixPages.push({
+            docId: doc.id,
+            pageIndex: idx,
+            thumbnail: page.thumbnail,
+            docName: doc.name,
+            sessionKey: doc.sessionKey
+        });
+    });
+
+    renderRemixPages();
+}
+
+function addPageToRemix(docId, pageIndex) {
+    const doc = state.documents.find(d => d.id === docId);
+    if (!doc) return;
+
+    const page = doc.pages[pageIndex];
+    state.remixPages.push({
+        docId: doc.id,
+        pageIndex: pageIndex,
+        thumbnail: page.thumbnail,
+        docName: doc.name,
+        sessionKey: doc.sessionKey
+    });
+
+    renderRemixPages();
+}
+
+function removeDocument(docId) {
+    state.documents = state.documents.filter(d => d.id !== docId);
+    state.remixPages = state.remixPages.filter(p => p.docId !== docId);
+    renderDocuments();
+    renderRemixPages();
+    updateUploadUI();
+
+    if (state.documents.length === 0) {
+        document.getElementById('mixerContainer').style.display = 'none';
+    }
+}
+
+function renderRemixPages() {
+    const container = document.getElementById('remixPages');
+    const placeholder = document.getElementById('remixPlaceholder');
+    const pageCount = document.getElementById('remixPageCount');
+    const mergeBtn = document.getElementById('mergeBtn');
+
+    container.innerHTML = '';
+    pageCount.textContent = `${state.remixPages.length} pages`;
+    mergeBtn.disabled = state.remixPages.length === 0;
+
+    if (state.remixPages.length === 0) {
+        placeholder.classList.remove('hidden');
+    } else {
+        placeholder.classList.add('hidden');
+    }
+
+    state.remixPages.forEach((page, idx) => {
+        const pageEl = document.createElement('div');
+        pageEl.className = 'remix-page';
+        pageEl.draggable = true;
+        pageEl.dataset.remixIndex = idx;
+        pageEl.innerHTML = `
+            <img src="${page.thumbnail}" alt="Page">
+            <div class="remix-page-info">
+                <div class="remix-page-label">Page ${page.pageIndex + 1}</div>
+                <div class="remix-page-source" title="${escapeHtml(page.docName)}">${escapeHtml(page.docName)}</div>
+            </div>
+            <button class="remove-remix-btn" onclick="removeRemixPage(${idx})">×</button>
+        `;
+
+        pageEl.addEventListener('dragstart', handleRemixDragStart);
+        pageEl.addEventListener('dragend', handleDragEnd);
+        pageEl.addEventListener('dragover', handleRemixDragOver);
+        pageEl.addEventListener('dragleave', handleRemixDragLeave);
+        pageEl.addEventListener('drop', handleRemixDrop);
+
+        container.appendChild(pageEl);
+    });
+}
+
+function removeRemixPage(index) {
+    state.remixPages.splice(index, 1);
+    renderRemixPages();
+}
+
+// Drag and drop handlers
+let draggedData = null;
+let dragSource = null; // 'source' or 'remix'
+
+function handleSourceDragStart(e) {
+    const pageThumb = e.target.closest('.page-thumb');
+    if (!pageThumb) return;
+
+    const docId = parseInt(pageThumb.dataset.docId);
+    const pageIndex = parseInt(pageThumb.dataset.pageIndex);
+    const doc = state.documents.find(d => d.id === docId);
+
+    if (!doc) return;
+
+    draggedData = {
+        docId,
+        pageIndex,
+        thumbnail: doc.pages[pageIndex].thumbnail,
+        docName: doc.name,
+        sessionKey: doc.sessionKey
+    };
+    dragSource = 'source';
+
+    pageThumb.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'copy';
+    e.dataTransfer.setData('text/plain', ''); // Required for Firefox
+}
+
+function handleRemixDragStart(e) {
+    const remixPage = e.target.closest('.remix-page');
+    if (!remixPage) return;
+
+    const remixIndex = parseInt(remixPage.dataset.remixIndex);
+    draggedData = { remixIndex };
+    dragSource = 'remix';
+
+    remixPage.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', ''); // Required for Firefox
+}
+
+function handleDragEnd(e) {
+    const draggedEl = e.target.closest('.page-thumb, .remix-page');
+    if (draggedEl) {
+        draggedEl.classList.remove('dragging');
+    }
+    document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+    draggedData = null;
+    dragSource = null;
+}
+
+// Drop zone handlers
+const dropZone = document.getElementById('remixDropZone');
+
+dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = dragSource === 'source' ? 'copy' : 'move';
+    dropZone.classList.add('drag-over');
+});
+
+dropZone.addEventListener('dragleave', (e) => {
+    if (!dropZone.contains(e.relatedTarget)) {
+        dropZone.classList.remove('drag-over');
+    }
+});
+
+dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+
+    if (dragSource === 'source' && draggedData) {
+        state.remixPages.push({...draggedData});
+        renderRemixPages();
+    }
+});
+
+// Reorder within remix area
+function handleRemixDragOver(e) {
+    e.preventDefault();
+    if (dragSource !== 'remix') return;
+
+    const pageEl = e.target.closest('.remix-page');
+    if (pageEl && parseInt(pageEl.dataset.remixIndex) !== draggedData.remixIndex) {
+        pageEl.classList.add('drag-over');
+    }
+}
+
+function handleRemixDragLeave(e) {
+    e.target.closest('.remix-page')?.classList.remove('drag-over');
+}
+
+function handleRemixDrop(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const pageEl = e.target.closest('.remix-page');
+    if (!pageEl) return;
+
+    pageEl.classList.remove('drag-over');
+
+    if (dragSource === 'remix' && draggedData) {
+        const fromIndex = draggedData.remixIndex;
+        const toIndex = parseInt(pageEl.dataset.remixIndex);
+
+        if (fromIndex !== toIndex) {
+            const [moved] = state.remixPages.splice(fromIndex, 1);
+            state.remixPages.splice(toIndex, 0, moved);
+            renderRemixPages();
+        }
+    } else if (dragSource === 'source' && draggedData) {
+        // Insert at specific position
+        const toIndex = parseInt(pageEl.dataset.remixIndex);
+        state.remixPages.splice(toIndex, 0, {...draggedData});
+        renderRemixPages();
+    }
+}
+
+// Clear remix area
+document.getElementById('clearRemixBtn').addEventListener('click', () => {
+    state.remixPages = [];
+    renderRemixPages();
+});
+
+// Merge and download
+document.getElementById('mergeBtn').addEventListener('click', async () => {
+    if (state.remixPages.length === 0) return;
+
+    const errorDiv = document.getElementById('error');
+    const loadingDiv = document.getElementById('loading');
+    const mergeBtn = document.getElementById('mergeBtn');
+
+    errorDiv.style.display = 'none';
+    loadingDiv.style.display = 'block';
+    mergeBtn.disabled = true;
+
+    try {
+        const response = await fetch('{% url "pdf_mixer_merge" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': state.csrfToken
+            },
+            body: JSON.stringify({
+                pages: state.remixPages.map(p => ({
+                    session_key: p.sessionKey,
+                    page_index: p.pageIndex
+                }))
+            })
+        });
+
+        if (!response.ok) {
+            const data = await response.json();
+            throw new Error(data.error || 'Failed to merge PDFs');
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mixed_document.pdf';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        a.remove();
+
+    } catch (error) {
+        showError(error.message);
+    } finally {
+        loadingDiv.style.display = 'none';
+        mergeBtn.disabled = false;
+    }
+});
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+</script>
+{% endblock %}
