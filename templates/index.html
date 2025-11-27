@@ -4,20 +4,43 @@
 
 {% block content %}
 <h1>Document Tools</h1>
-<p style="margin-bottom: 2rem; color: #666;">Convert and process documents with ease.</p>
+<p class="subtitle">Convert and process documents with ease.</p>
 
 <div style="display: grid; gap: 1.5rem;">
     <a href="{% url 'pdf_splitter' %}" style="text-decoration: none;">
-        <div style="padding: 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; background: #fafafa;">
-            <h2 style="color: #333; margin-bottom: 0.5rem;">PDF Splitter</h2>
-            <p style="color: #666;">Split a PDF into individual pages as PDFs or convert each page to JPEG images.</p>
+        <div class="card">
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2 style="margin-bottom: 0.5rem;">PDF Splitter</h2>
+                    <p style="color: #94a3b8; margin: 0;">Split a PDF into individual pages as PDFs or convert each page to JPEG images.</p>
+                </div>
+            </div>
         </div>
     </a>
 
     <a href="{% url 'powerpoint_builder' %}" style="text-decoration: none;">
-        <div style="padding: 1.5rem; border: 1px solid #e0e0e0; border-radius: 8px; background: #fafafa;">
-            <h2 style="color: #333; margin-bottom: 0.5rem;">PowerPoint Builder</h2>
-            <p style="color: #666;">Create a PowerPoint presentation from a set of images (one image per slide).</p>
+        <div class="card">
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                <div style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2 style="margin-bottom: 0.5rem;">PowerPoint Builder</h2>
+                    <p style="color: #94a3b8; margin: 0;">Create a PowerPoint presentation from a set of images (one image per slide).</p>
+                </div>
+            </div>
         </div>
     </a>
 </div>
