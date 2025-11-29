@@ -13,4 +13,7 @@ urlpatterns = [
     path('pdf-mixer/upload/', views.pdf_mixer_upload, name='pdf_mixer_upload'),
     path('pdf-mixer/preview-page/', views.pdf_mixer_preview_page, name='pdf_mixer_preview_page'),
     path('pdf-mixer/merge/', views.pdf_mixer_merge, name='pdf_mixer_merge'),
+    path('pdf-password-remover/', views.pdf_password_remover, name='pdf_password_remover'),
+    path('pdf-password-remover/upload/', views.pdf_password_upload, name='pdf_password_upload'),
+    path('pdf-password-remover/remove/', views.pdf_password_remove, name='pdf_password_remove'),
 ]

@@ -400,3 +400,83 @@ def pdf_mixer_merge(request):
         return JsonResponse({'error': 'Invalid JSON'}, status=400)
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
+
+
+# PDF Password Remover views
+
+def pdf_password_remover(request):
+    """PDF password remover page."""
+    return render(request, 'pdf_password_remover.html')
+
+
+@require_http_methods(["POST"])
+def pdf_password_upload(request):
+    """Upload a PDF and check if it's password protected."""
+    pdf_file = request.FILES.get('pdf_file')
+
+    if not pdf_file:
+        return JsonResponse({'error': 'No PDF file provided'}, status=400)
+
+    if not pdf_file.name.lower().endswith('.pdf'):
+        return JsonResponse({'error': 'File must be a PDF'}, status=400)
+
+    try:
+        pdf_bytes = pdf_file.read()
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+        is_encrypted = doc.is_encrypted
+        needs_password = doc.needs_pass
+
+        doc.close()
+
+        # Store PDF in session
+        pdf_base64 = base64.b64encode(pdf_bytes).decode('utf-8')
+        request.session['password_pdf_data'] = pdf_base64
+        request.session['password_pdf_name'] = Path(pdf_file.name).stem
+
+        return JsonResponse({
+            'is_encrypted': is_encrypted,
+            'needs_password': needs_password,
+            'filename': pdf_file.name
+        })
+
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+@require_http_methods(["POST"])
+def pdf_password_remove(request):
+    """Remove password from PDF and return unprotected version."""
+    try:
+        data = json.loads(request.body)
+        password = data.get('password', '')
+
+        pdf_base64 = request.session.get('password_pdf_data')
+        base_name = request.session.get('password_pdf_name', 'document')
+
+        if not pdf_base64:
+            return JsonResponse({'error': 'No PDF in session. Please upload again.'}, status=400)
+
+        pdf_bytes = base64.b64decode(pdf_base64)
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+        # Try to authenticate with password
+        if doc.needs_pass:
+            auth_result = doc.authenticate(password)
+            if auth_result == 0:
+                doc.close()
+                return JsonResponse({'error': 'Incorrect password'}, status=400)
+
+        # Create a new unprotected PDF
+        # We need to save it without encryption
+        output_bytes = doc.tobytes(garbage=4, deflate=True)
+        doc.close()
+
+        response = HttpResponse(output_bytes, content_type='application/pdf')
+        response['Content-Disposition'] = f'attachment; filename="{base_name}_unlocked.pdf"'
+        return response
+
+    except json.JSONDecodeError:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
