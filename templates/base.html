@@ -13,14 +13,14 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
             line-height: 1.6;
-            background: #0f172a;
+            background: #f3f4f6;
             min-height: 100vh;
-            color: #e2e8f0;
+            color: #111827;
         }
         nav {
-            background: #1e293b;
+            background: #1a1a1a;
             padding: 0.75rem 1rem;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid #374151;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -32,7 +32,7 @@
         .nav-brand {
             font-weight: 600;
             font-size: 1rem;
-            color: #f1f5f9;
+            color: white;
             white-space: nowrap;
         }
         .nav-links {
@@ -42,7 +42,7 @@
             justify-content: flex-end;
         }
         nav a {
-            color: #94a3b8;
+            color: #9ca3af;
             text-decoration: none;
             font-weight: 500;
             font-size: 0.8rem;
@@ -52,8 +52,7 @@
             white-space: nowrap;
         }
         nav a:hover {
-            color: #22c55e;
-            background: rgba(34, 197, 94, 0.1);
+            color: white;
         }
         @media (max-width: 600px) {
             nav {
@@ -74,6 +73,13 @@
             max-width: 900px;
             margin: 0 auto;
             padding: 1.5rem;
+        }
+        body:not(.converter-page) .container {
+            max-width: 900px;
+        }
+        body:not(.converter-page) {
+            background: #0f172a;
+            color: #e2e8f0;
         }
         @media (max-width: 600px) {
             .container {
@@ -116,6 +122,15 @@
         .card:hover {
             border-color: #475569;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        body:not(.converter-page) .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+        body:not(.converter-page) .card:hover {
+            border-color: #d1d5db;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
         .form-group {
             margin-bottom: 1.5rem;
@@ -225,6 +240,18 @@
             background: #1e293b;
             border-color: #22c55e;
         }
+        body:not(.converter-page) .btn {
+            background: #22c55e;
+            border-radius: 4px;
+        }
+        body:not(.converter-page) .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+        body:not(.converter-page) .btn-secondary:hover {
+            border-color: #9ca3af;
+        }
         .error {
             background: rgba(239, 68, 68, 0.1);
             color: #f87171;
@@ -233,6 +260,17 @@
             margin-bottom: 1rem;
             display: none;
             border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        body.converter-page .error {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: #ef4444;
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            border: none;
         }
         .loading {
             display: none;
@@ -300,6 +338,61 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #64748b;
         }
+        .footer {
+            background: #1a1a1a;
+            color: #9ca3af;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 0 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .footer-title {
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .footer-link {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+        .footer-link:hover {
+            color: white;
+        }
+        .footer-bottom {
+            max-width: 900px;
+            margin: 2rem auto 0 auto;
+            padding: 1.5rem 1.5rem 0;
+            border-top: 1px solid #374151;
+            text-align: center;
+        }
+        .footer-bottom p {
+            font-size: 0.875rem;
+            margin: 0;
+        }
     </style>
 </head>
 <body>
@@ -310,12 +403,15 @@
             <a href="{% url 'pdf_splitter' %}">PDF Splitter</a>
             <a href="{% url 'pdf_mixer' %}">PDF Mixer</a>
             <a href="{% url 'pdf_password_remover' %}">Password Remover</a>
+            <a href="{% url 'pdf_to_text' %}">PDF to Text</a>
+            <a href="{% url 'markdown_to_pdf' %}">Markdown to PDF</a>
             <a href="{% url 'powerpoint_builder' %}">PowerPoint Builder</a>
         </div>
     </nav>
     <div class="container">
         {% block content %}{% endblock %}
     </div>
+
     {% block scripts %}{% endblock %}
 </body>
 </html>
