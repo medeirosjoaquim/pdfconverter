@@ -1,3 +1,5 @@
 Django>=5.0
 python-pptx>=0.6.21
 PyMuPDF>=1.23.0
+markdown>=3.5
+weasyprint>=60
