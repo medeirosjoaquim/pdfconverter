@@ -17,6 +17,8 @@ from django.views.decorators.csrf import csrf_exempt
 import fitz  # PyMuPDF
 from pptx import Presentation
 from pptx.util import Inches
+import markdown
+from weasyprint import HTML
 
 
 def index(request):
@@ -474,6 +476,255 @@ def pdf_password_remove(request):
 
         response = HttpResponse(output_bytes, content_type='application/pdf')
         response['Content-Disposition'] = f'attachment; filename="{base_name}_unlocked.pdf"'
+        return response
+
+    except json.JSONDecodeError:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+# PDF to Text views
+
+def pdf_to_text(request):
+    """PDF to text converter page."""
+    return render(request, 'pdf_to_text.html')
+
+
+@require_http_methods(["POST"])
+def pdf_text_extract(request):
+    """Extract text from uploaded PDF."""
+    pdf_file = request.FILES.get('pdf_file')
+
+    if not pdf_file:
+        return JsonResponse({'error': 'No PDF file provided'}, status=400)
+
+    if not pdf_file.name.lower().endswith('.pdf'):
+        return JsonResponse({'error': 'File must be a PDF'}, status=400)
+
+    try:
+        pdf_bytes = pdf_file.read()
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+
+        # Extract text from each page
+        pages_text = []
+        full_text = ""
+        for page_num in range(len(doc)):
+            page = doc[page_num]
+            text = page.get_text()
+            pages_text.append({
+                'page': page_num,
+                'text': text,
+                'char_count': len(text)
+            })
+            full_text += text + "\n\n"
+
+        doc.close()
+
+        # Store text in session
+        request.session['pdf_text_data'] = full_text
+        request.session['pdf_text_name'] = Path(pdf_file.name).stem
+
+        return JsonResponse({
+            'pages': pages_text,
+            'total_pages': len(pages_text),
+            'total_chars': len(full_text),
+            'filename': pdf_file.name
+        })
+
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+@require_http_methods(["POST"])
+def pdf_text_download(request):
+    """Download extracted text as .txt file."""
+    try:
+        data = json.loads(request.body)
+        edited_text = data.get('text', '')
+
+        text_data = request.session.get('pdf_text_data')
+        base_name = request.session.get('pdf_text_name', 'document')
+
+        if not text_data:
+            return JsonResponse({'error': 'No extracted text in session. Please upload again.'}, status=400)
+
+        # Use edited text if provided, otherwise stored text
+        text_to_download = edited_text if edited_text else text_data
+
+        response = HttpResponse(text_to_download, content_type='text/plain; charset=utf-8')
+        response['Content-Disposition'] = f'attachment; filename="{base_name}.txt"'
+        return response
+
+    except json.JSONDecodeError:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+# Markdown to PDF views
+
+def markdown_to_pdf(request):
+    """Markdown to PDF converter page."""
+    return render(request, 'markdown_to_pdf.html')
+
+
+@require_http_methods(["POST"])
+def markdown_render(request):
+    """Render markdown to HTML for preview."""
+    try:
+        data = json.loads(request.body)
+        markdown_text = data.get('markdown', '')
+
+        if not markdown_text:
+            return JsonResponse({'error': 'No markdown provided'}, status=400)
+
+        # Convert markdown to HTML with extensions for tables, code highlighting, etc.
+        html_content = markdown.markdown(
+            markdown_text,
+            extensions=[
+                'extra',
+                'codehilite',
+                'tables',
+                'fenced_code',
+                'toc',
+                'sane_lists'
+            ]
+        )
+
+        return JsonResponse({'html': html_content})
+
+    except json.JSONDecodeError:
+        return JsonResponse({'error': 'Invalid JSON'}, status=400)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+@require_http_methods(["POST"])
+def markdown_generate_pdf(request):
+    """Generate PDF from markdown."""
+    try:
+        data = json.loads(request.body)
+        markdown_text = data.get('markdown', '')
+        filename = data.get('filename', 'document')
+
+        if not markdown_text:
+            return JsonResponse({'error': 'No markdown provided'}, status=400)
+
+        # Convert markdown to HTML with extensions
+        html_content = markdown.markdown(
+            markdown_text,
+            extensions=[
+                'extra',
+                'codehilite',
+                'tables',
+                'fenced_code',
+                'toc',
+                'sane_lists'
+            ]
+        )
+
+        # Create full HTML document with nice styling
+        full_html = f"""
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {{
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            color: #1a1a1a;
+            background: white;
+        }}
+        h1, h2, h3, h4, h5, h6 {{
+            color: #2d3748;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            font-weight: 600;
+        }}
+        h1 {{ font-size: 2em; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3em; }}
+        h2 {{ font-size: 1.5em; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.2em; }}
+        h3 {{ font-size: 1.25em; }}
+        p {{ margin-bottom: 1em; }}
+        a {{ color: #2563eb; text-decoration: none; }}
+        a:hover {{ text-decoration: underline; }}
+        code {{
+            background: #f1f5f9;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }}
+        pre {{
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1em;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 1em 0;
+        }}
+        pre code {{
+            background: none;
+            padding: 0;
+            color: inherit;
+        }}
+        blockquote {{
+            border-left: 4px solid #cbd5e1;
+            margin: 1em 0;
+            padding-left: 1em;
+            color: #64748b;
+        }}
+        table {{
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+        }}
+        th, td {{
+            border: 1px solid #e2e8f0;
+            padding: 0.75em;
+            text-align: left;
+        }}
+        th {{
+            background: #f8fafc;
+            font-weight: 600;
+        }}
+        tr:nth-child(even) {{
+            background: #f8fafc;
+        }}
+        ul, ol {{
+            margin: 1em 0;
+            padding-left: 2em;
+        }}
+        li {{ margin: 0.5em 0; }}
+        hr {{
+            border: none;
+            border-top: 2px solid #e2e8f0;
+            margin: 2em 0;
+        }}
+        img {{
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }}
+    </style>
+</head>
+<body>
+    {html_content}
+</body>
+</html>
+        """
+
+        # Generate PDF using weasyprint
+        pdf_buffer = io.BytesIO()
+        HTML(string=full_html).write_pdf(pdf_buffer)
+        pdf_buffer.seek(0)
+
+        response = HttpResponse(pdf_buffer.read(), content_type='application/pdf')
+        response['Content-Disposition'] = f'attachment; filename="{filename}.pdf"'
         return response
 
     except json.JSONDecodeError:

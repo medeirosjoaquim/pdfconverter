@@ -16,4 +16,10 @@ urlpatterns = [
     path('pdf-password-remover/', views.pdf_password_remover, name='pdf_password_remover'),
     path('pdf-password-remover/upload/', views.pdf_password_upload, name='pdf_password_upload'),
     path('pdf-password-remover/remove/', views.pdf_password_remove, name='pdf_password_remove'),
+    path('pdf-to-text/', views.pdf_to_text, name='pdf_to_text'),
+    path('pdf-to-text/extract/', views.pdf_text_extract, name='pdf_text_extract'),
+    path('pdf-to-text/download/', views.pdf_text_download, name='pdf_text_download'),
+    path('markdown-to-pdf/', views.markdown_to_pdf, name='markdown_to_pdf'),
+    path('markdown-to-pdf/render/', views.markdown_render, name='markdown_render'),
+    path('markdown-to-pdf/generate/', views.markdown_generate_pdf, name='markdown_generate_pdf'),
 ]
