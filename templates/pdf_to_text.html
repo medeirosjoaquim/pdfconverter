@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+
+{% block title %}PDF to Text - I Hate PDF{% endblock %}
+
+{% block content %}
+<h1>PDF to Text</h1>
+<p class="subtitle">Extract text from your PDF files</p>
+
+<div class="error" id="error"></div>
+
+<div class="card">
+    <form id="upload-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="pdf_file">Select PDF file</label>
+            <input type="file" id="pdf_file" name="pdf_file" accept=".pdf" required>
+        </div>
+    </form>
+
+    <div class="loading" id="loading">Extracting text...</div>
+
+    <div id="file-info" class="file-info">
+        <div class="file-name" id="file-name"></div>
+        <div class="file-status" id="file-status"></div>
+    </div>
+
+    <div id="preview-section" class="preview-section">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <span id="page-count" class="page-count">0 pages</span>
+                <span id="char-count" class="char-count">0 characters</span>
+            </div>
+            <div class="toolbar-right">
+                <button type="button" id="copy-btn" class="btn-secondary">Copy Text</button>
+                <button type="button" id="download-btn">Download .txt</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="text-preview">Extracted Text (editable)</label>
+            <textarea id="text-preview" rows="20" placeholder="Extracted text will appear here..."></textarea>
+        </div>
+    </div>
+</div>
+
+<style>
+    .file-info {
+        display: none;
+        padding: 1rem;
+        background: #0f172a;
+        border-radius: 8px;
+        margin-top: 1rem;
+        border: 1px solid #334155;
+    }
+    .file-name {
+        font-weight: 600;
+        color: #e2e8f0;
+        margin-bottom: 0.5rem;
+        word-break: break-all;
+    }
+    .file-status {
+        color: #94a3b8;
+        font-size: 0.9rem;
+    }
+    .preview-section {
+        display: none;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #334155;
+    }
+    .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: #0f172a;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+        border: 1px solid #334155;
+    }
+    .toolbar-left, .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .page-count, .char-count {
+        color: #94a3b8;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+    textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid #475569;
+        border-radius: 8px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-family: monospace;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        resize: vertical;
+        transition: border-color 0.2s;
+    }
+    textarea:focus {
+        outline: none;
+        border-color: #22c55e;
+    }
+    textarea::placeholder {
+        color: #64748b;
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const state = {
+        filename: '',
+        pages: [],
+        totalChars: 0,
+        totalPages: 0,
+        csrfToken: '{{ csrf_token }}'
+    };
+
+    const uploadForm = document.getElementById('upload-form');
+    const fileInput = document.getElementById('pdf_file');
+    const loadingDiv = document.getElementById('loading');
+    const errorDiv = document.getElementById('error');
+    const fileInfoDiv = document.getElementById('file-info');
+    const fileNameDiv = document.getElementById('file-name');
+    const fileStatusDiv = document.getElementById('file-status');
+    const previewSection = document.getElementById('preview-section');
+    const pageCountSpan = document.getElementById('page-count');
+    const charCountSpan = document.getElementById('char-count');
+    const copyBtn = document.getElementById('copy-btn');
+    const downloadBtn = document.getElementById('download-btn');
+    const textPreview = document.getElementById('text-preview');
+
+    function showError(message) {
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+    }
+
+    function hideError() {
+        errorDiv.style.display = 'none';
+    }
+
+    function showLoading(show) {
+        loadingDiv.style.display = show ? 'block' : 'none';
+    }
+
+    function resetUI() {
+        hideError();
+        fileInfoDiv.style.display = 'none';
+        previewSection.style.display = 'none';
+        textPreview.value = '';
+        state.pages = [];
+        state.totalChars = 0;
+        state.totalPages = 0;
+        updateCounts();
+    }
+
+    function updateCounts() {
+        pageCountSpan.textContent = `${state.totalPages} pages`;
+        charCountSpan.textContent = `${state.totalChars} characters`;
+    }
+
+    function updateTextPreview() {
+        let fullText = '';
+        state.pages.forEach(page => {
+            fullText += page.text + '\n\n';
+        });
+        textPreview.value = fullText.trim();
+        state.totalChars = fullText.length;
+        updateCounts();
+    }
+
+    fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        resetUI();
+        showLoading(true);
+
+        const formData = new FormData();
+        formData.append('pdf_file', file);
+        formData.append('csrfmiddlewaretoken', state.csrfToken);
+
+        try {
+            const response = await fetch('{% url "pdf_text_extract" %}', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Extraction failed');
+            }
+
+            state.filename = data.filename;
+            state.pages = data.pages;
+            state.totalPages = data.total_pages;
+            state.totalChars = data.total_chars;
+
+            // Show file info
+            fileNameDiv.textContent = data.filename;
+            fileStatusDiv.textContent = `Extracted ${data.total_pages} pages, ${data.total_chars} characters`;
+            fileInfoDiv.style.display = 'block';
+
+            // Show preview section
+            previewSection.style.display = 'block';
+            updateTextPreview();
+
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            showLoading(false);
+        }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+        const text = textPreview.value;
+        if (!text) {
+            showError('No text to copy');
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(text);
+            // Visual feedback
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            copyBtn.style.background = '#16a34a';
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+                copyBtn.style.background = '';
+            }, 2000);
+        } catch (err) {
+            showError('Failed to copy text');
+        }
+    });
+
+    downloadBtn.addEventListener('click', async () => {
+        const text = textPreview.value;
+        if (!text) {
+            showError('No text to download');
+            return;
+        }
+
+        hideError();
+        showLoading(true);
+        downloadBtn.disabled = true;
+
+        try {
+            const response = await fetch('{% url "pdf_text_download" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': state.csrfToken
+                },
+                body: JSON.stringify({ text })
+            });
+
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.error || 'Download failed');
+            }
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const contentDisposition = response.headers.get('Content-Disposition');
+            const filenameMatch = contentDisposition?.match(/filename="(.+?)"/);
+            a.download = filenameMatch ? filenameMatch[1] : (state.filename.replace('.pdf', '') + '.txt');
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            a.remove();
+
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            showLoading(false);
+            downloadBtn.disabled = false;
+        }
+    });
+</script>
+{% endblock %}
