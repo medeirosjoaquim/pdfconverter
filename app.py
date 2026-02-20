@@ -9,6 +9,7 @@ if __name__ == '__main__':
     if path not in sys.path:
         sys.path.insert(0, path)
 
+    os.environ.setdefault('DEBUG', 'True')
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'topowerpoint.settings')
 
     try:
