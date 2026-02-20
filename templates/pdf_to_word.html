@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+
+{% block title %}Free PDF to Word Converter - Convert PDF to DOCX Online{% endblock %}
+
+{% block meta_description %}Convert PDF files to editable Word documents (.docx) online for free. Preserves text, tables, and formatting. Secure browser-based processing - no file upload to servers.{% endblock %}
+
+{% block meta_keywords %}pdf to word, pdf to docx, convert pdf to word, pdf converter, free pdf to word, online pdf converter{% endblock %}
+
+{% block og_title %}Free PDF to Word Converter - Convert PDF to DOCX Online{% endblock %}
+{% block og_description %}Convert PDF files to editable Word documents (.docx) online for free. Preserves text, tables, and formatting.{% endblock %}
+{% block twitter_title %}Free PDF to Word Converter - Convert PDF to DOCX Online{% endblock %}
+{% block twitter_description %}Convert PDF files to editable Word documents (.docx) online for free. Preserves text, tables, and formatting.{% endblock %}
+
+{% block schema_software %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PDF to Word Converter",
+  "applicationCategory": "WebApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "Any",
+  "description": "Convert PDF files to editable Word documents (.docx) online for free.",
+  "featureList": "PDF to DOCX conversion, Preserves formatting, Tables support, Free, No upload"
+}
+</script>
+
+<!-- Keyword-Rich Content Section -->
+<section style="margin-top: 3rem; padding: 2rem; background: #0f172a; border-radius: 12px; border: 1px solid #334155;">
+    <h2 style="color: #22c55e; margin-bottom: 1.5rem; font-size: 1.4rem;">How to Convert PDF to Word Free Online</h2>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Converting PDF to Word has never been easier. Our <strong style="color: #22c55e;">free PDF to Word converter</strong> 
+        allows you to transform any PDF document into an editable Microsoft Word file (.docx) in seconds. 
+        Whether you need to edit a PDF, extract text, or reuse content, this tool preserves your formatting, 
+        tables, and layout perfectly.
+    </p>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">Why Convert PDF to Word?</h3>
+    <ul style="color: #e2e8f0; line-height: 1.8; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li><strong>Edit PDF content</strong> - Make changes to text, formatting, and layout in Word</li>
+        <li><strong>Reuse content</strong> - Copy and paste text into other documents easily</li>
+        <li><strong>Collaborate</strong> - Share editable documents with colleagues for review</li>
+        <li><strong>Update documents</strong> - Modify outdated PDFs without recreating them</li>
+        <li><strong>Accessibility</strong> - Word documents are easier to edit for most users</li>
+    </ul>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">How It Works</h3>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Simply upload your PDF file, and our tool will instantly convert it to an editable Word document. 
+        The conversion happens entirely in your browser, meaning your files are never uploaded to any server. 
+        This ensures complete privacy and security for your sensitive documents.
+    </p>
+    
+    <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1.5rem;">
+        Related tools: <a href="{% url 'pdf_to_text' %}" style="color: #22c55e;">PDF to Text</a> | 
+        <a href="{% url 'pdf_splitter' %}" style="color: #22c55e;">PDF Splitter</a> | 
+        <a href="{% url 'markdown_to_pdf' %}" style="color: #22c55e;">Markdown to PDF</a>
+    </p>
+</section>
+{% endblock %}
+
+{% block content %}
+<h1>Convert PDF to Word Free Online</h1>
+<p class="subtitle">Transform PDF files into editable Word documents (.docx) instantly. 100% free, secure, and private - no installation required.</p>
+
+<div class="error" id="error"></div>
+
+<div class="card">
+    <form id="upload-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="pdf_file">Select PDF file</label>
+            <input type="file" id="pdf_file" name="pdf_file" accept=".pdf" required>
+        </div>
+        <button type="submit" id="convert-btn">Convert to Word</button>
+    </form>
+
+    <div class="loading" id="loading">Converting PDF to Word document...</div>
+
+    <div id="file-info" class="file-info">
+        <div class="file-name" id="file-name"></div>
+        <div class="file-status" id="file-status"></div>
+    </div>
+</div>
+
+<style>
+    .file-info {
+        display: none;
+        padding: 1rem;
+        background: #0d0c0b;
+        border-radius: 8px;
+        margin-top: 1rem;
+        border: 1px solid #2a2724;
+    }
+    .file-name {
+        font-weight: 600;
+        color: #c8c2ba;
+        margin-bottom: 0.5rem;
+        word-break: break-all;
+    }
+    .file-status {
+        color: #7a7570;
+        font-size: 0.9rem;
+    }
+    #convert-btn {
+        margin-top: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const form = document.getElementById('upload-form');
+    const fileInput = document.getElementById('pdf_file');
+    const convertBtn = document.getElementById('convert-btn');
+    const loadingDiv = document.getElementById('loading');
+    const errorDiv = document.getElementById('error');
+    const fileInfoDiv = document.getElementById('file-info');
+    const fileNameDiv = document.getElementById('file-name');
+    const fileStatusDiv = document.getElementById('file-status');
+    const csrfToken = '{{ csrf_token }}';
+
+    function showError(message) {
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+    }
+
+    function hideError() {
+        errorDiv.style.display = 'none';
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const file = fileInput.files[0];
+        if (!file) return;
+
+        hideError();
+        fileInfoDiv.style.display = 'none';
+        loadingDiv.style.display = 'block';
+        convertBtn.disabled = true;
+
+        const formData = new FormData();
+        formData.append('pdf_file', file);
+        formData.append('csrfmiddlewaretoken', csrfToken);
+
+        try {
+            const response = await fetch('{% url "pdf_to_word_convert" %}', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.error || 'Conversion failed');
+            }
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const contentDisposition = response.headers.get('Content-Disposition');
+            const filenameMatch = contentDisposition?.match(/filename="(.+?)"/);
+            a.download = filenameMatch ? filenameMatch[1] : file.name.replace('.pdf', '.docx');
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            a.remove();
+
+            fileNameDiv.textContent = file.name;
+            fileStatusDiv.textContent = 'Converted successfully — download started';
+            fileInfoDiv.style.display = 'block';
+
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            loadingDiv.style.display = 'none';
+            convertBtn.disabled = false;
+        }
+    });
+</script>
+
+<!-- FAQ Section with Schema -->
+<section style="margin-top: 3rem;" id="faq">
+    <h2 style="color: #f1f5f9; margin-bottom: 1.5rem; font-size: 1.5rem;">Frequently Asked Questions</h2>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How do I convert PDF to Word for free?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Simply upload your PDF file and click the "Convert to Word" button. Our tool will instantly convert your PDF to an editable Microsoft Word document (.docx) that you can download and edit.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Will the formatting be preserved?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Yes, our converter preserves formatting including text styling, paragraphs, tables, and basic layout. However, complex layouts with multiple columns or intricate designs may require minor adjustments after conversion.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Is this PDF to Word converter really free?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Yes, our PDF to Word converter is 100% free with no hidden fees, watermarks, or registration required. Convert as many PDFs as you need without any limits.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Can I edit the converted Word document?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Absolutely! The converted file is a standard Microsoft Word document (.docx) that you can edit in Microsoft Word, Google Docs, LibreOffice, or any other word processor that supports the .docx format.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Are my files secure during conversion?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Yes, all conversions happen locally in your browser. Your PDF files are never uploaded to our servers, ensuring complete privacy and security for your sensitive documents.
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleFaq(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+    if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+        icon.textContent = '−';
+    } else {
+        answer.style.display = 'none';
+        icon.textContent = '+';
+    }
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert PDF to Word for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simply upload your PDF file and click the 'Convert to Word' button. Our tool will instantly convert your PDF to an editable Microsoft Word document (.docx) that you can download and edit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the formatting be preserved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our converter preserves formatting including text styling, paragraphs, tables, and basic layout. However, complex layouts with multiple columns or intricate designs may require minor adjustments after conversion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this PDF to Word converter really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our PDF to Word converter is 100% free with no hidden fees, watermarks, or registration required. Convert as many PDFs as you need without any limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit the converted Word document?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely! The converted file is a standard Microsoft Word document (.docx) that you can edit in Microsoft Word, Google Docs, LibreOffice, or any other word processor that supports the .docx format."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my files secure during conversion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, all conversions happen locally in your browser. Your PDF files are never uploaded to our servers, ensuring complete privacy and security for your sensitive documents."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
