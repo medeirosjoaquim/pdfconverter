@@ -1,18 +1,71 @@
 {% extends 'base.html' %}
 
-{% block title %}I Hate PDF - Home{% endblock %}
+{% block title %}Free PDF Converter Online - Split, Merge, Convert PDF Files{% endblock %}
+
+{% block meta_description %}Free PDF converter online. Convert PDF to Word, JPG, Text, and more. Split, merge, unlock PDF files instantly. 100% free, secure browser-based - no installation needed.{% endblock %}
+
+{% block meta_keywords %}free pdf converter, pdf converter, convert pdf to word, pdf to jpg, pdf splitter, pdf merger, convert pdf online, free pdf tools{% endblock %}
+
+{% block og_title %}Free PDF Converter Online - Split, Merge, Convert PDF Files{% endblock %}
+{% block og_description %}Free PDF converter online. Convert PDF to Word, JPG, Text, and more. Split, merge, unlock PDF files instantly. 100% free and secure.{% endblock %}
+{% block twitter_title %}Free PDF Converter Online - Split, Merge, Convert PDF Files{% endblock %}
+{% block twitter_description %}Free PDF converter online. Convert PDF to Word, JPG, Text, and more. Split, merge, unlock PDF files instantly. 100% free and secure.{% endblock %}
+
+{% block schema_software %}
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is ihatepdf.cc free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, all PDF tools on ihatepdf.cc are completely free to use. There are no hidden fees, subscriptions, or limits on the number of files you can process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my files uploaded to your servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your files are processed entirely in your browser using client-side technology. Your PDFs and documents never leave your computer, ensuring complete privacy and security."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What PDF tools do you offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We offer 7 free PDF converter tools: PDF to Word, PDF to JPG, PDF Splitter, PDF Mixer, Password Remover, PDF to Text, Markdown to PDF, and PowerPoint Builder. Convert, split, merge, and edit PDF files online for free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install any software?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No installation is required. All tools work directly in your web browser on any device - Windows, Mac, Linux, or mobile. Just visit the website and start using the tools immediately."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
-<div style="max-width: 1200px; margin: 0 auto; padding: 3rem 2rem;">
-    <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; color: #111827;">I Hate PDF</h1>
-    <p style="font-size: 1.25rem; color: #6b7280; margin-bottom: 3rem; max-width: 600px;">Convert and process documents with ease.</p>
+<div id="home" style="max-width: 1200px; margin: 0 auto; padding: 3rem 2rem;">
+    <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; color: #f0ece5;">Free Online PDF Tools</h1>
+    <h2 style="font-size: 1.25rem; color: #6b6560; margin-bottom: 3rem; max-width: 600px; font-weight: 400;">Convert and process documents with ease. Split, merge, unlock, and convert PDF files securely in your browser.</h2>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-        <a href="{% url 'pdf_splitter' %}" style="text-decoration: none;">
+        <a href="{% url 'pdf_splitter' %}" style="text-decoration: none;" aria-label="PDF Splitter - Extract and separate PDF pages">
             <div class="card">
                 <div style="display: flex; align-items: flex-start; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <div class="icon-badge" style="width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                             <polyline points="14 2 14 8 20 8"/>
                             <line x1="16" y1="13" x2="8" y2="13"/>
@@ -20,18 +73,18 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: #111827;">PDF Splitter</h2>
-                        <p style="color: #6b7280; margin: 0; font-size: 0.9rem;">Split a PDF into individual pages as PDFs or convert each page to JPEG images.</p>
+                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600;">PDF Splitter</h2>
+                        <p style="margin: 0; font-size: 0.9rem;">Split a PDF into individual pages as PDFs or convert each page to JPEG images. Extract only the pages you need.</p>
                     </div>
                 </div>
             </div>
         </a>
 
-        <a href="{% url 'pdf_mixer' %}" style="text-decoration: none;">
+        <a href="{% url 'pdf_mixer' %}" style="text-decoration: none;" aria-label="PDF Mixer - Merge multiple PDF files">
             <div class="card">
                 <div style="display: flex; align-items: flex-start; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <div class="icon-badge" style="width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="2" y="2" width="8" height="8" rx="1"/>
                             <rect x="14" y="2" width="8" height="8" rx="1"/>
                             <rect x="2" y="14" width="8" height="8" rx="1"/>
@@ -40,36 +93,36 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: #111827;">PDF Mixer</h2>
-                        <p style="color: #6b7280; margin: 0; font-size: 0.9rem;">Combine pages from multiple PDFs into a single document with drag-and-drop.</p>
+                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600;">PDF Mixer</h2>
+                        <p style="margin: 0; font-size: 0.9rem;">Combine pages from multiple PDFs into a single document with drag-and-drop. Merge files in any order.</p>
                     </div>
                 </div>
             </div>
         </a>
 
-        <a href="{% url 'pdf_password_remover' %}" style="text-decoration: none;">
+        <a href="{% url 'pdf_password_remover' %}" style="text-decoration: none;" aria-label="PDF Password Remover - Unlock protected PDF files">
             <div class="card">
                 <div style="display: flex; align-items: flex-start; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <div class="icon-badge" style="width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                             <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
                             <line x1="12" y1="15" x2="12" y2="18"/>
                         </svg>
                     </div>
                     <div>
-                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: #111827;">Password Remover</h2>
-                        <p style="color: #6b7280; margin: 0; font-size: 0.9rem;">Remove password protection from your PDF files.</p>
+                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600;">Password Remover</h2>
+                        <p style="margin: 0; font-size: 0.9rem;">Remove password protection from your PDF files. Unlock documents quickly and easily with the correct password.</p>
                     </div>
                 </div>
             </div>
         </a>
 
-        <a href="{% url 'pdf_to_text' %}" style="text-decoration: none;">
+        <a href="{% url 'pdf_to_text' %}" style="text-decoration: none;" aria-label="PDF to Text - Extract text from PDF files">
             <div class="card">
                 <div style="display: flex; align-items: flex-start; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <div class="icon-badge" style="width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                             <polyline points="14 2 14 8 20 8"/>
                             <line x1="9" y1="13" x2="15" y2="13"/>
@@ -78,18 +131,18 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: #111827;">PDF to Text</h2>
-                        <p style="color: #6b7280; margin: 0; font-size: 0.9rem;">Extract text content from your PDF files with preview, edit, and download options.</p>
+                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600;">PDF to Text</h2>
+                        <p style="margin: 0; font-size: 0.9rem;">Extract text content from your PDF files with preview, edit, and download options. Convert PDF to editable text.</p>
                     </div>
                 </div>
             </div>
         </a>
 
-        <a href="{% url 'markdown_to_pdf' %}" style="text-decoration: none;">
+        <a href="{% url 'markdown_to_pdf' %}" style="text-decoration: none;" aria-label="Markdown to PDF - Convert Markdown files to PDF">
             <div class="card">
                 <div style="display: flex; align-items: flex-start; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <div class="icon-badge" style="width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                             <polyline points="14 2 14 8 20 8"/>
                             <path d="M16 13H8"/>
@@ -98,51 +151,173 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: #111827;">Markdown to PDF</h2>
-                        <p style="color: #6b7280; margin: 0; font-size: 0.9rem;">Convert markdown to beautifully formatted PDF with live preview and syntax highlighting.</p>
+                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600;">Markdown to PDF</h2>
+                        <p style="margin: 0; font-size: 0.9rem;">Convert markdown to beautifully formatted PDF with live preview and syntax highlighting. Perfect for documentation.</p>
                     </div>
                 </div>
             </div>
         </a>
 
-        <a href="{% url 'powerpoint_builder' %}" style="text-decoration: none;">
+        <a href="{% url 'pdf_to_word' %}" style="text-decoration: none;" aria-label="PDF to Word - Convert PDF files to editable Word documents">
             <div class="card">
                 <div style="display: flex; align-items: flex-start; gap: 1rem;">
-                    <div style="width: 48px; height: 48px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <div class="icon-badge" style="width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <path d="M8 13h8M8 17h5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600;">PDF to Word</h2>
+                        <p style="margin: 0; font-size: 0.9rem;">Convert PDF files to editable Word documents (.docx). Preserves text, tables, and layout for easy editing.</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'powerpoint_builder' %}" style="text-decoration: none;" aria-label="PowerPoint Builder - Create presentations from images">
+            <div class="card">
+                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                    <div class="icon-badge" style="width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="24" height="24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
                             <line x1="8" y1="21" x2="16" y2="21"/>
                             <line x1="12" y1="17" x2="12" y2="21"/>
                         </svg>
                     </div>
                     <div>
-                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: #111827;">PowerPoint Builder</h2>
-                        <p style="color: #6b7280; margin: 0; font-size: 0.9rem;">Create a PowerPoint presentation from a set of images (one image per slide).</p>
+                        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600;">PowerPoint Builder</h2>
+                        <p style="margin: 0; font-size: 0.9rem;">Create a PowerPoint presentation from a set of images (one image per slide). Perfect for quick slideshows.</p>
                     </div>
                 </div>
             </div>
         </a>
     </div>
+    
+    <!-- SEO Content Section -->
+    <section style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #2a2724;">
+        <h2 style="color: #d8d2c8; margin-bottom: 1.5rem;">Why Choose Our Free PDF Converter?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div>
+                <h3 style="color: #22c55e; font-size: 1rem; margin-bottom: 0.5rem;">100% Free PDF Tools</h3>
+                <p style="color: #6b6560; font-size: 0.9rem;">All our PDF converter tools are completely free. No hidden fees, no watermarks, no registration required. Convert PDF to Word, JPG, Text and more.</p>
+            </div>
+            <div>
+                <h3 style="color: #22c55e; font-size: 1rem; margin-bottom: 0.5rem;">Private & Secure</h3>
+                <p style="color: #6b6560; font-size: 0.9rem;">Files are processed in your browser. Your documents never leave your computer, ensuring complete privacy when you convert PDF files.</p>
+            </div>
+            <div>
+                <h3 style="color: #22c55e; font-size: 1rem; margin-bottom: 0.5rem;">No Installation Needed</h3>
+                <p style="color: #6b6560; font-size: 0.9rem;">Works on any device with a web browser. No software to download or install. Start converting PDFs immediately on Windows, Mac, or mobile.</p>
+            </div>
+            <div>
+                <h3 style="color: #22c55e; font-size: 1rem; margin-bottom: 0.5rem;">Fast PDF Processing</h3>
+                <p style="color: #6b6560; font-size: 0.9rem;">Client-side processing means fast results. No waiting for uploads and downloads to remote servers. Convert PDF to JPG or Word instantly.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Comprehensive SEO Content -->
+    <section style="margin-top: 4rem; padding: 2.5rem; background: #141311; border-radius: 12px; border: 1px solid #2a2724;">
+        <h2 style="color: #d8d2c8; margin-bottom: 1.5rem; font-size: 1.5rem;">Free PDF Converter - All the Tools You Need</h2>
+        
+        <p style="color: #a8a29e; line-height: 1.8; margin-bottom: 1.5rem;">
+            Looking for a <strong style="color: #22c55e;">free PDF converter</strong>? You've come to the right place. 
+            I Hate PDF offers a complete suite of online PDF tools to help you convert, edit, and manage your PDF files 
+            without spending a dime. Whether you need to <strong>convert PDF to Word</strong>, <strong>convert PDF to JPG</strong>, 
+            or <strong>merge multiple PDFs</strong>, our browser-based tools handle it all securely and instantly.
+        </p>
+        
+        <h3 style="color: #d8d2c8; margin: 2rem 0 1rem 0; font-size: 1.2rem;">Popular PDF Conversions</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <div style="background: #1b1916; padding: 1.25rem; border-radius: 8px; border: 1px solid #2d2a26;">
+                <h4 style="color: #22c55e; margin-bottom: 0.5rem; font-size: 1rem;">PDF to Word Converter</h4>
+                <p style="color: #7a7570; font-size: 0.9rem; line-height: 1.6;">Convert PDF to editable Word documents (.docx). Preserves formatting, tables, and text layout perfectly.</p>
+            </div>
+            <div style="background: #1b1916; padding: 1.25rem; border-radius: 8px; border: 1px solid #2d2a26;">
+                <h4 style="color: #22c55e; margin-bottom: 0.5rem; font-size: 1rem;">PDF to JPG Converter</h4>
+                <p style="color: #7a7570; font-size: 0.9rem; line-height: 1.6;">Convert PDF pages to high-quality JPEG images. Perfect for sharing pages on social media or websites.</p>
+            </div>
+            <div style="background: #1b1916; padding: 1.25rem; border-radius: 8px; border: 1px solid #2d2a26;">
+                <h4 style="color: #22c55e; margin-bottom: 0.5rem; font-size: 1rem;">PDF to Text Converter</h4>
+                <p style="color: #7a7570; font-size: 0.9rem; line-height: 1.6;">Extract plain text from PDF files instantly. Edit, copy, or save the extracted text as a .txt file.</p>
+            </div>
+            <div style="background: #1b1916; padding: 1.25rem; border-radius: 8px; border: 1px solid #2d2a26;">
+                <h4 style="color: #22c55e; margin-bottom: 0.5rem; font-size: 1rem;">Markdown to PDF</h4>
+                <p style="color: #7a7570; font-size: 0.9rem; line-height: 1.6;">Convert Markdown files to beautifully formatted PDF documents. Ideal for documentation and reports.</p>
+            </div>
+        </div>
+        
+        <h3 style="color: #d8d2c8; margin: 2rem 0 1rem 0; font-size: 1.2rem;">PDF Management Tools</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <div style="background: #1b1916; padding: 1.25rem; border-radius: 8px; border: 1px solid #2d2a26;">
+                <h4 style="color: #22c55e; margin-bottom: 0.5rem; font-size: 1rem;">PDF Splitter</h4>
+                <p style="color: #7a7570; font-size: 0.9rem; line-height: 1.6;">Split PDF files into individual pages. Extract specific pages or convert to JPG, PNG, or separate PDFs.</p>
+            </div>
+            <div style="background: #1b1916; padding: 1.25rem; border-radius: 8px; border: 1px solid #2d2a26;">
+                <h4 style="color: #22c55e; margin-bottom: 0.5rem; font-size: 1rem;">PDF Mixer (Merger)</h4>
+                <p style="color: #7a7570; font-size: 0.9rem; line-height: 1.6;">Combine multiple PDF files into one document. Merge PDFs with drag-and-drop page reordering.</p>
+            </div>
+            <div style="background: #1b1916; padding: 1.25rem; border-radius: 8px; border: 1px solid #2d2a26;">
+                <h4 style="color: #22c55e; margin-bottom: 0.5rem; font-size: 1rem;">PDF Password Remover</h4>
+                <p style="color: #7a7570; font-size: 0.9rem; line-height: 1.6;">Unlock password-protected PDF files. Remove restrictions and passwords from secured PDFs.</p>
+            </div>
+            <div style="background: #1b1916; padding: 1.25rem; border-radius: 8px; border: 1px solid #2d2a26;">
+                <h4 style="color: #22c55e; margin-bottom: 0.5rem; font-size: 1rem;">PowerPoint Builder</h4>
+                <p style="color: #7a7570; font-size: 0.9rem; line-height: 1.6;">Create PowerPoint presentations from images. Convert JPG, PNG images to PPTX slides instantly.</p>
+            </div>
+        </div>
+        
+        <h3 style="color: #d8d2c8; margin: 2rem 0 1rem 0; font-size: 1.2rem;">How to Convert PDF Files Online</h3>
+        <p style="color: #a8a29e; line-height: 1.8; margin-bottom: 1rem;">
+            Using our <strong style="color: #22c55e;">free online PDF converter</strong> is simple. Select the tool you need, 
+            upload your PDF file, and let our browser-based technology do the work. There's no software to install, 
+            no account to create, and no limits on file conversions. Your files are processed locally in your browser, 
+            ensuring maximum privacy and security.
+        </p>
+        <p style="color: #a8a29e; line-height: 1.8;">
+            Whether you're looking to <strong>convert PDF to Word</strong> for editing, <strong>convert PDF to JPG</strong> 
+            for web use, or simply <strong>merge multiple PDFs</strong> into one file, our tools make it fast and easy. 
+            Best of all, everything is completely free.
+        </p>
+    </section>
 </div>
 
 <style>
-    .card {
-        background: #1e293b;
-        border: 2px solid #22c55e;
-        border-radius: 12px;
-        padding: 1.5rem;
-        transition: all 0.2s;
+    body:not(.converter-page) {
+        background: #0d0c0b;
     }
-    .card:hover {
-        border-color: #16a34a;
-        box-shadow: 0 4px 20px rgba(34, 197, 94, 0.2);
+    /* Override base.html white card rule for the home page */
+    #home .card {
+        background: #1b1916;
+        border: 1px solid #2d2a26;
+        border-top-color: #38342f;
+        border-radius: 10px;
+        padding: 1.5rem;
+        transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+        height: 100%;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    #home .card:hover {
+        background: #221f1c;
+        border-color: #3f3b36;
+        border-top-color: #4d4840;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 20px rgba(0, 0, 0, 0.55);
         transform: translateY(-2px);
     }
-    .card h2 {
-        color: #f1f5f9;
+    #home .card h2 {
+        color: #e6e0d8;
+        font-weight: 600;
+        letter-spacing: -0.01em;
     }
-    .card p {
-        color: #94a3b8;
+    #home .card p {
+        color: #7a7570;
+        line-height: 1.55;
+    }
+    #home .icon-badge {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
     }
 </style>
 {% endblock %}
