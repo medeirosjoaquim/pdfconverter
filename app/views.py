@@ -19,11 +19,22 @@ from pptx import Presentation
 from pptx.util import Inches
 import markdown
 from weasyprint import HTML
+from pdf2docx import Converter
 
 
 def index(request):
     """Home page with links to tools."""
     return render(request, 'index.html')
+
+
+def about(request):
+    """About page."""
+    return render(request, 'about.html')
+
+
+def privacy_policy(request):
+    """Privacy policy page."""
+    return render(request, 'privacy_policy.html')
 
 
 def pdf_splitter(request):
@@ -558,6 +569,53 @@ def pdf_text_download(request):
 
     except json.JSONDecodeError:
         return JsonResponse({'error': 'Invalid JSON'}, status=400)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
+
+
+# PDF to Word views
+
+def pdf_to_word(request):
+    """PDF to Word converter page."""
+    return render(request, 'pdf_to_word.html')
+
+
+@require_http_methods(["POST"])
+def pdf_to_word_convert(request):
+    """Convert uploaded PDF to Word (.docx)."""
+    pdf_file = request.FILES.get('pdf_file')
+
+    if not pdf_file:
+        return JsonResponse({'error': 'No PDF file provided'}, status=400)
+
+    if not pdf_file.name.lower().endswith('.pdf'):
+        return JsonResponse({'error': 'File must be a PDF'}, status=400)
+
+    try:
+        pdf_bytes = pdf_file.read()
+        base_name = Path(pdf_file.name).stem
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            pdf_path = os.path.join(temp_dir, 'input.pdf')
+            docx_path = os.path.join(temp_dir, 'output.docx')
+
+            with open(pdf_path, 'wb') as f:
+                f.write(pdf_bytes)
+
+            cv = Converter(pdf_path)
+            cv.convert(docx_path)
+            cv.close()
+
+            with open(docx_path, 'rb') as f:
+                docx_bytes = f.read()
+
+        response = HttpResponse(
+            docx_bytes,
+            content_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        )
+        response['Content-Disposition'] = f'attachment; filename="{base_name}.docx"'
+        return response
+
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
 

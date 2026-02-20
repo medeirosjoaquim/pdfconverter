@@ -5,6 +5,8 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('about/', views.about, name='about'),
+    path('privacy-policy/', views.privacy_policy, name='privacy_policy'),
     path('pdf-splitter/', views.pdf_splitter, name='pdf_splitter'),
     path('pdf-splitter/preview/', views.pdf_preview, name='pdf_preview'),
     path('pdf-splitter/download/', views.pdf_download, name='pdf_download'),
@@ -19,6 +21,8 @@ urlpatterns = [
     path('pdf-to-text/', views.pdf_to_text, name='pdf_to_text'),
     path('pdf-to-text/extract/', views.pdf_text_extract, name='pdf_text_extract'),
     path('pdf-to-text/download/', views.pdf_text_download, name='pdf_text_download'),
+    path('pdf-to-word/', views.pdf_to_word, name='pdf_to_word'),
+    path('pdf-to-word/convert/', views.pdf_to_word_convert, name='pdf_to_word_convert'),
     path('markdown-to-pdf/', views.markdown_to_pdf, name='markdown_to_pdf'),
     path('markdown-to-pdf/render/', views.markdown_render, name='markdown_render'),
     path('markdown-to-pdf/generate/', views.markdown_generate_pdf, name='markdown_generate_pdf'),
