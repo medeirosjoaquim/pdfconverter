@@ -1,10 +1,157 @@
 {% extends 'base.html' %}
 
-{% block title %}PowerPoint Builder{% endblock %}
+{% block title %}Convert Images to PowerPoint Online Free - PPT Builder{% endblock %}
+
+{% block meta_description %}Create PowerPoint presentations from images online for free. Convert JPG, PNG images to PPTX slides instantly. One image per slide. Secure browser-based processing - no upload required.{% endblock %}
+
+{% block meta_keywords %}images to powerpoint, convert images to ppt, image to pptx, photo to presentation, create powerpoint from images, free ppt builder{% endblock %}
+
+{% block og_title %}Convert Images to PowerPoint Online Free - PPT Builder{% endblock %}
+{% block og_description %}Create PowerPoint presentations from images online for free. Convert JPG, PNG images to PPTX slides instantly.{% endblock %}
+{% block twitter_title %}Convert Images to PowerPoint Online Free - PPT Builder{% endblock %}
+{% block twitter_description %}Create PowerPoint presentations from images online for free. Convert JPG, PNG images to PPTX slides instantly.{% endblock %}
+
+{% block schema_software %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PowerPoint Builder",
+  "applicationCategory": "WebApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "Any",
+  "description": "Create PowerPoint presentations from images online for free. Convert JPG, PNG images to PPTX slides instantly.",
+  "featureList": "Convert images to PPTX, One image per slide, Full slide or preserve aspect ratio, Support JPG PNG GIF BMP TIFF"
+}
+</script>
+
+<!-- FAQ Section with Schema -->
+<section style="margin-top: 3rem;" id="faq">
+    <h2 style="color: #f1f5f9; margin-bottom: 1.5rem; font-size: 1.5rem;">Frequently Asked Questions</h2>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How do I convert images to PowerPoint?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Upload your images (JPG, PNG, GIF, BMP, or TIFF), choose whether to stretch images to fill slides or preserve aspect ratio, and click "Create PowerPoint." Each image becomes one slide.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>What image formats are supported?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            We support JPG, JPEG, PNG, GIF, BMP, and TIFF image formats. You can upload multiple images at once and they will be automatically sorted by filename.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Should I stretch images to fill slides?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            It depends on your needs. "Stretch to fill" makes images cover the entire slide (good for backgrounds). "Preserve aspect ratio" maintains the original image proportions (good for photos and diagrams). You can preview and decide before creating the presentation.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How are the slides ordered?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Slides are ordered alphabetically by filename. To control the order, rename your images before uploading (e.g., 01_intro.jpg, 02_content.jpg, 03_conclusion.jpg).
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Is there a limit to how many images I can use?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            There's no strict limit, but for best performance we recommend using 50 or fewer images at a time. Very large presentations may take longer to generate and download.
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleFaq(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+    if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+        icon.textContent = '−';
+    } else {
+        answer.style.display = 'none';
+        icon.textContent = '+';
+    }
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert images to PowerPoint?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your images (JPG, PNG, GIF, BMP, or TIFF), choose whether to stretch images to fill slides or preserve aspect ratio, and click 'Create PowerPoint.' Each image becomes one slide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What image formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We support JPG, JPEG, PNG, GIF, BMP, and TIFF image formats. You can upload multiple images at once and they will be automatically sorted by filename."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I stretch images to fill slides?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your needs. 'Stretch to fill' makes images cover the entire slide (good for backgrounds). 'Preserve aspect ratio' maintains the original image proportions (good for photos and diagrams). You can preview and decide before creating the presentation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are the slides ordered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Slides are ordered alphabetically by filename. To control the order, rename your images before uploading (e.g., 01_intro.jpg, 02_content.jpg, 03_conclusion.jpg)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit to how many images I can use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's no strict limit, but for best performance we recommend using 50 or fewer images at a time. Very large presentations may take longer to generate and download."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
-<h1>PowerPoint Builder</h1>
-<p class="subtitle">Upload images to create a PowerPoint presentation (one image per slide).</p>
+<h1>Convert Images to PowerPoint - Free PPT Creator</h1>
+<p class="subtitle">Create PowerPoint presentations from images online free. Convert JPG, PNG, and other images to PPTX slides instantly. One image per slide.</p>
 
 <div class="error" id="error"></div>
 

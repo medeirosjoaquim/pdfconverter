@@ -1,10 +1,191 @@
 {% extends 'base.html' %}
 
-{% block title %}PDF Splitter{% endblock %}
+{% block title %}Convert PDF to JPG Free Online - PDF Splitter & Image Extractor{% endblock %}
+
+{% block meta_description %}Convert PDF to JPG free online. Split PDF pages and extract as JPEG images. Convert PDF to JPG, PNG, or separate pages. No upload required - 100% private and secure.{% endblock %}
+
+{% block meta_keywords %}convert pdf to jpg, pdf to jpeg, pdf splitter, split pdf online, extract pdf pages, pdf to image, convert pdf to image, free pdf converter{% endblock %}
+
+{% block og_title %}Convert PDF to JPG Free Online - PDF Splitter & Image Extractor{% endblock %}
+{% block og_description %}Convert PDF to JPG free online. Split PDF pages and extract as JPEG images. No upload required - 100% private and secure.{% endblock %}
+{% block twitter_title %}Convert PDF to JPG Free Online - PDF Splitter & Image Extractor{% endblock %}
+{% block twitter_description %}Convert PDF to JPG free online. Split PDF pages and extract as JPEG images. No upload required - 100% private and secure.{% endblock %}
+
+{% block schema_software %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PDF Splitter",
+  "applicationCategory": "WebApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "Any",
+  "description": "Convert PDF to JPG free online. Split PDF pages and extract as JPEG images with secure client-side processing.",
+  "featureList": "Convert PDF to JPG, Extract individual pages, Convert to JPEG, Reorder pages, Download as PDF"
+}
+</script>
+
+<!-- Keyword-Rich Content Section -->
+<section style="margin-top: 3rem; padding: 2rem; background: #0f172a; border-radius: 12px; border: 1px solid #334155;">
+    <h2 style="color: #22c55e; margin-bottom: 1.5rem; font-size: 1.4rem;">Free PDF to JPG Converter - How It Works</h2>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Our <strong style="color: #22c55e;">PDF to JPG converter</strong> allows you to easily convert PDF pages to high-quality JPEG images. 
+        Whether you need to <strong>extract images from PDF</strong> files, convert a PDF to JPG format, or split a PDF into individual pages, 
+        our free online tool handles it all securely in your browser.
+    </p>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">Key Features</h3>
+    <ul style="color: #e2e8f0; line-height: 1.8; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li><strong>Convert PDF to JPG</strong> - Transform any PDF page into a high-quality JPEG image</li>
+        <li><strong>PDF Splitter</strong> - Extract individual pages as separate PDF files</li>
+        <li><strong>Batch conversion</strong> - Convert multiple pages at once</li>
+        <li><strong>High resolution</strong> - Get crisp, clear images from your PDFs</li>
+        <li><strong>100% Private</strong> - All processing happens in your browser, no files uploaded</li>
+    </ul>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">Why Convert PDF to JPG?</h3>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Converting PDF to JPG is useful for sharing specific pages on social media, inserting into presentations, 
+        or when you need an image format instead of a document. Our <strong style="color: #22c55e;">free PDF to JPG converter</strong> 
+        makes this process quick and easy with no software installation required.
+    </p>
+    
+    <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1.5rem;">
+        Related tools: <a href="{% url 'pdf_mixer' %}" style="color: #22c55e;">PDF Merger</a> | 
+        <a href="{% url 'pdf_to_word' %}" style="color: #22c55e;">PDF to Word</a> | 
+        <a href="{% url 'pdf_to_text' %}" style="color: #22c55e;">PDF to Text</a>
+    </p>
+</section>
+
+<!-- FAQ Section with Schema -->
+<section style="margin-top: 3rem;" id="faq">
+    <h2 style="color: #f1f5f9; margin-bottom: 1.5rem; font-size: 1.5rem;">Frequently Asked Questions</h2>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How do I convert PDF to JPG for free?</span>
+            <span class="faq-icon" style="transition: transform 0.2s;">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Upload your PDF file, select "JPEG Images" from the output format dropdown, and click download. Our tool will convert each PDF page to a high-quality JPG image. The conversion is completely free and happens securely in your browser.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Is it safe to convert PDF to JPG online?</span>
+            <span class="faq-icon" style="transition: transform 0.2s;">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Yes, our PDF to JPG converter is completely safe. All processing happens locally in your browser using client-side technology. Your files are never uploaded to any server, ensuring complete privacy and security.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Can I extract specific pages from a PDF?</span>
+            <span class="faq-icon" style="transition: transform 0.2s;">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Absolutely! After uploading your PDF, you'll see thumbnails of all pages. Click the X button on any page you don't want to remove it. You can also drag and drop pages to reorder them before downloading.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>What image quality can I expect?</span>
+            <span class="faq-icon" style="transition: transform 0.2s;">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Our converter generates high-quality JPEG images at 2x resolution for crisp, clear results. The output quality is suitable for printing, sharing on social media, or using in presentations.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Is there a file size limit?</span>
+            <span class="faq-icon" style="transition: transform 0.2s;">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            The current file size limit is 50MB per PDF. Since processing happens in your browser, larger files may take longer to process depending on your device's capabilities.
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleFaq(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+    if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+        icon.textContent = '−';
+        icon.style.transform = 'rotate(0deg)';
+    } else {
+        answer.style.display = 'none';
+        icon.textContent = '+';
+        icon.style.transform = 'rotate(0deg)';
+    }
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert PDF to JPG for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your PDF file, select 'JPEG Images' from the output format dropdown, and click download. Our tool will convert each PDF page to a high-quality JPG image. The conversion is completely free and happens securely in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to convert PDF to JPG online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our PDF to JPG converter is completely safe. All processing happens locally in your browser using client-side technology. Your files are never uploaded to any server, ensuring complete privacy and security."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I extract specific pages from a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely! After uploading your PDF, you'll see thumbnails of all pages. Click the X button on any page you don't want to remove it. You can also drag and drop pages to reorder them before downloading."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What image quality can I expect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our converter generates high-quality JPEG images at 2x resolution for crisp, clear results. The output quality is suitable for printing, sharing on social media, or using in presentations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a file size limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The current file size limit is 50MB per PDF. Since processing happens in your browser, larger files may take longer to process depending on your device's capabilities."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
-<h1>PDF Splitter</h1>
-<p class="subtitle">Upload a PDF to split it into individual pages or JPEG images.</p>
+<h1>Convert PDF to JPG - Free Online PDF Splitter</h1>
+<p class="subtitle">Split PDF pages and convert to JPG, JPEG, or individual PDFs. Extract images from PDF files instantly. 100% free, secure, and private.</p>
 
 <div class="error" id="error"></div>
 

@@ -1,10 +1,38 @@
 {% extends 'base.html' %}
 
-{% block title %}PDF Mixer{% endblock %}
+{% block title %}Merge PDF Files Online Free - Combine Multiple PDFs | PDF Mixer{% endblock %}
+
+{% block meta_description %}Combine multiple PDFs into one document online for free. Merge PDF files with drag-and-drop page reordering. Secure client-side processing - files stay in your browser.{% endblock %}
+
+{% block meta_keywords %}pdf merger, merge pdf online, combine pdf files, pdf mixer, join pdf files, merge multiple pdfs{% endblock %}
+
+{% block og_title %}Merge PDF Files Online Free - Combine Multiple PDFs{% endblock %}
+{% block og_description %}Combine multiple PDFs into one document online for free. Merge PDF files with drag-and-drop page reordering.{% endblock %}
+{% block twitter_title %}Merge PDF Files Online Free - Combine Multiple PDFs{% endblock %}
+{% block twitter_description %}Combine multiple PDFs into one document online for free. Merge PDF files with drag-and-drop page reordering.{% endblock %}
+
+{% block schema_software %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PDF Mixer",
+  "applicationCategory": "WebApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "Any",
+  "description": "Combine multiple PDFs into one document online for free. Merge PDF files with drag-and-drop page reordering.",
+  "featureList": "Merge multiple PDFs, Drag-and-drop reordering, Page preview, Download combined PDF"
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="page-header">
-    <h1>PDF Mixer</h1>
+    <h1>Merge PDF Files Online Free - PDF Mixer & Merger</h1>
     <div class="upload-section" id="uploadSection">
         <form id="uploadForm">
             {% csrf_token %}
@@ -1070,6 +1098,157 @@ function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+</script>
+
+<!-- Keyword-Rich Content Section -->
+<section style="margin-top: 3rem; padding: 2rem; background: #0f172a; border-radius: 12px; border: 1px solid #334155;">
+    <h2 style="color: #22c55e; margin-bottom: 1.5rem; font-size: 1.4rem;">Free PDF Merger - Combine Multiple PDFs Online</h2>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Our <strong style="color: #22c55e;">free PDF merger</strong> makes it easy to combine multiple PDF files into one 
+        document. Whether you need to merge reports, combine scanned documents, or join multiple files for easier sharing, 
+        our <strong>online PDF mixer</strong> handles it all with drag-and-drop simplicity.
+    </p>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">Why Merge PDF Files?</h3>
+    <ul style="color: #e2e8f0; line-height: 1.8; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li><strong>Combine reports</strong> - Merge multiple documents into a single comprehensive report</li>
+        <li><strong>Organize files</strong> - Join related documents together for better organization</li>
+        <li><strong>Simplify sharing</strong> - Send one file instead of multiple attachments</li>
+        <li><strong>Reorder pages</strong> - Arrange pages in any order with our visual drag-and-drop interface</li>
+        <li><strong>Select specific pages</strong> - Choose only the pages you want from each PDF</li>
+    </ul>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">How to Merge PDFs Online</h3>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Upload your PDF files, arrange them in the desired order using our drag-and-drop interface, and download your 
+        merged document. The entire process happens in your browser for maximum privacy. No file size limits, no watermarks, 
+        and completely free to use.
+    </p>
+    
+    <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1.5rem;">
+        Related tools: <a href="{% url 'pdf_splitter' %}" style="color: #22c55e;">PDF Splitter</a> | 
+        <a href="{% url 'pdf_to_word' %}" style="color: #22c55e;">PDF to Word</a> | 
+        <a href="{% url 'pdf_password_remover' %}" style="color: #22c55e;">Password Remover</a>
+    </p>
+</section>
+
+<!-- FAQ Section with Schema -->
+<section style="margin-top: 3rem;" id="faq">
+    <h2 style="color: #f1f5f9; margin-bottom: 1.5rem; font-size: 1.5rem;">Frequently Asked Questions</h2>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How do I merge PDF files online for free?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Upload multiple PDF files, drag and drop pages to arrange them in your preferred order, and click "Merge PDF" to download your combined document. It's completely free and requires no registration.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Can I rearrange pages before merging?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Yes! Our visual drag-and-drop interface lets you reorder pages from multiple PDFs before merging. You can also remove pages you don't want to include in the final document.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Is there a limit to how many PDFs I can merge?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            There's no set limit on the number of PDFs you can merge. However, since processing happens in your browser, very large numbers of files or very large file sizes may affect performance.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Will the quality of my PDFs be affected?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            No, the merged PDF maintains the original quality of all your files. We don't compress or reduce image quality during the merge process.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Is my data safe when merging PDFs?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Absolutely. All PDF merging happens locally in your browser. Your files are never uploaded to our servers, ensuring complete privacy and security.
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleFaq(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+    if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+        icon.textContent = '−';
+    } else {
+        answer.style.display = 'none';
+        icon.textContent = '+';
+    }
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I merge PDF files online for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload multiple PDF files, drag and drop pages to arrange them in your preferred order, and click 'Merge PDF' to download your combined document. It's completely free and requires no registration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rearrange pages before merging?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Our visual drag-and-drop interface lets you reorder pages from multiple PDFs before merging. You can also remove pages you don't want to include in the final document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit to how many PDFs I can merge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's no set limit on the number of PDFs you can merge. However, since processing happens in your browser, very large numbers of files or very large file sizes may affect performance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the quality of my PDFs be affected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, the merged PDF maintains the original quality of all your files. We don't compress or reduce image quality during the merge process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data safe when merging PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. All PDF merging happens locally in your browser. Your files are never uploaded to our servers, ensuring complete privacy and security."
+      }
+    }
+  ]
 }
 </script>
 {% endblock %}

@@ -1,6 +1,34 @@
 {% extends 'base.html' %}
 
-{% block title %}MD to PDF Converter - I Hate PDF{% endblock %}
+{% block title %}Free Markdown to PDF Converter Online - Convert MD to PDF{% endblock %}
+
+{% block meta_description %}Convert Markdown to PDF online for free. Transform MD files into beautifully formatted PDF documents with live preview. Secure browser-based conversion - instant download.{% endblock %}
+
+{% block meta_keywords %}markdown to pdf, md to pdf, convert markdown to pdf, markdown converter, md converter, free markdown tool{% endblock %}
+
+{% block og_title %}Free Markdown to PDF Converter Online - Convert MD to PDF{% endblock %}
+{% block og_description %}Convert Markdown to PDF online for free. Transform MD files into beautifully formatted PDF documents with live preview.{% endblock %}
+{% block twitter_title %}Free Markdown to PDF Converter Online - Convert MD to PDF{% endblock %}
+{% block twitter_description %}Convert Markdown to PDF online for free. Transform MD files into beautifully formatted PDF documents with live preview.{% endblock %}
+
+{% block schema_software %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Markdown to PDF Converter",
+  "applicationCategory": "WebApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "Any",
+  "description": "Convert Markdown to PDF online for free. Transform MD files into beautifully formatted PDF documents with live preview.",
+  "featureList": "Live preview, Syntax highlighting, Table support, Code block formatting, Instant PDF download"
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1519,5 +1547,149 @@
     });
 
     updateCharCount();
+</script>
+
+<!-- Keyword-Rich Content Section -->
+<section style="margin-top: 3rem; padding: 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);">
+    <h2 style="color: #22c55e; margin-bottom: 1.5rem; font-size: 1.4rem;">Free Markdown to PDF Converter Online</h2>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Convert your Markdown files to beautifully formatted PDF documents with our <strong style="color: #22c55e;">free online Markdown to PDF converter</strong>. 
+        Perfect for creating professional documentation, reports, and readme files. Features live preview, syntax highlighting, 
+        and supports tables, code blocks, and all standard Markdown formatting.
+    </p>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">Why Convert Markdown to PDF?</h3>
+    <ul style="color: #e2e8f0; line-height: 1.8; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li><strong>Professional documents</strong> - Create polished PDFs from your Markdown notes</li>
+        <li><strong>Documentation</strong> - Generate PDF documentation for software projects</li>
+        <li><strong>Reports</strong> - Convert technical reports to shareable PDF format</li>
+        <li><strong>Preservation</strong> - Save Markdown content in a universally readable format</li>
+        <li><strong>Formatting</strong> - Maintain all Markdown styling including tables, code, and headers</li>
+    </ul>
+    
+    <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1.5rem;">
+        Related tools: <a href="{% url 'pdf_to_word' %}" style="color: #22c55e;">PDF to Word</a> | 
+        <a href="{% url 'pdf_to_text' %}" style="color: #22c55e;">PDF to Text</a> | 
+        <a href="{% url 'powerpoint_builder' %}" style="color: #22c55e;">PowerPoint Builder</a>
+    </p>
+</section>
+
+<!-- FAQ Section with Schema -->
+<section style="margin-top: 3rem; padding: 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);" id="faq">
+    <h2 style="color: #f1f5f9; margin-bottom: 1.5rem; font-size: 1.5rem;">Frequently Asked Questions</h2>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How do I convert Markdown to PDF?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: rgba(0, 0, 0, 0.2); color: #e2e8f0; line-height: 1.7;">
+            Type or paste your Markdown text in the editor, preview the formatting, and click "Convert to PDF." You can also upload .md files directly. The PDF will be generated instantly with all formatting preserved.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>What Markdown features are supported?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: rgba(0, 0, 0, 0.2); color: #e2e8f0; line-height: 1.7;">
+            We support all standard Markdown features including headers, bold/italic text, links, images, lists (ordered and unordered), tables, code blocks with syntax highlighting, blockquotes, and horizontal rules.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Can I upload Markdown files?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: rgba(0, 0, 0, 0.2); color: #e2e8f0; line-height: 1.7;">
+            Yes! You can upload .md, .markdown, or .txt files. The content will be loaded into the editor where you can preview and edit before converting to PDF.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Does the PDF look professional?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: rgba(0, 0, 0, 0.2); color: #e2e8f0; line-height: 1.7;">
+            Yes, our converter applies professional styling to your Markdown including clean typography, proper spacing, styled tables, and formatted code blocks. The result is a polished PDF suitable for documentation and reports.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Is there a limit to how much Markdown I can convert?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: rgba(0, 0, 0, 0.2); color: #e2e8f0; line-height: 1.7;">
+            There's no strict character limit, but very large documents may take longer to process. For best results, we recommend converting documents under 50,000 characters at a time.
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleFaq(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+    if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+        icon.textContent = '−';
+    } else {
+        answer.style.display = 'none';
+        icon.textContent = '+';
+    }
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert Markdown to PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type or paste your Markdown text in the editor, preview the formatting, and click 'Convert to PDF.' You can also upload .md files directly. The PDF will be generated instantly with all formatting preserved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What Markdown features are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We support all standard Markdown features including headers, bold/italic text, links, images, lists (ordered and unordered), tables, code blocks with syntax highlighting, blockquotes, and horizontal rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I upload Markdown files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! You can upload .md, .markdown, or .txt files. The content will be loaded into the editor where you can preview and edit before converting to PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the PDF look professional?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our converter applies professional styling to your Markdown including clean typography, proper spacing, styled tables, and formatted code blocks. The result is a polished PDF suitable for documentation and reports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit to how much Markdown I can convert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's no strict character limit, but very large documents may take longer to process. For best results, we recommend converting documents under 50,000 characters at a time."
+      }
+    }
+  ]
+}
 </script>
 {% endblock %}

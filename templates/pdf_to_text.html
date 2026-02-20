@@ -1,10 +1,38 @@
 {% extends 'base.html' %}
 
-{% block title %}PDF to Text - I Hate PDF{% endblock %}
+{% block title %}Free PDF to Text Converter - Extract Text from PDF Online{% endblock %}
+
+{% block meta_description %}Extract text from PDF files online for free. Convert PDF to editable text with preview and download options. Secure browser-based processing - no file upload to servers.{% endblock %}
+
+{% block meta_keywords %}pdf to text, extract text from pdf, pdf text extractor, convert pdf to text, pdf to txt, free pdf converter{% endblock %}
+
+{% block og_title %}Free PDF to Text Converter - Extract Text from PDF Online{% endblock %}
+{% block og_description %}Extract text from PDF files online for free. Convert PDF to editable text with preview and download options.{% endblock %}
+{% block twitter_title %}Free PDF to Text Converter - Extract Text from PDF Online{% endblock %}
+{% block twitter_description %}Extract text from PDF files online for free. Convert PDF to editable text with preview and download options.{% endblock %}
+
+{% block schema_software %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PDF to Text Converter",
+  "applicationCategory": "WebApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "Any",
+  "description": "Extract text from PDF files online for free. Convert PDF to editable text with preview and download options.",
+  "featureList": "Extract text from PDF, Editable preview, Download as TXT, Page-by-page extraction"
+}
+</script>
+{% endblock %}
 
 {% block content %}
-<h1>PDF to Text</h1>
-<p class="subtitle">Extract text from your PDF files</p>
+<h1>Extract Text from PDF - Free PDF to Text Converter</h1>
+<p class="subtitle">Convert PDF to editable text instantly. Extract text content from PDF files and save as .txt. 100% free, secure browser-based processing.</p>
 
 <div class="error" id="error"></div>
 
@@ -287,5 +315,156 @@
             downloadBtn.disabled = false;
         }
     });
+</script>
+
+<!-- Keyword-Rich Content Section -->
+<section style="margin-top: 3rem; padding: 2rem; background: #0f172a; border-radius: 12px; border: 1px solid #334155;">
+    <h2 style="color: #22c55e; margin-bottom: 1.5rem; font-size: 1.4rem;">Free PDF to Text Converter - Extract Text from PDF</h2>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Need to extract text from a PDF? Our <strong style="color: #22c55e;">free PDF to text converter</strong> 
+        makes it easy to pull out all the text content from your PDF files. Whether you need to copy text, 
+        edit content, or convert to a different format, this tool extracts text while preserving the original structure.
+    </p>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">Why Extract Text from PDF?</h3>
+    <ul style="color: #e2e8f0; line-height: 1.8; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+        <li><strong>Edit content</strong> - Extract text to edit in Word or other text editors</li>
+        <li><strong>Copy content</strong> - Easily copy and paste text into other documents</li>
+        <li><strong>Data processing</strong> - Extract data for analysis or database entry</li>
+        <li><strong>Accessibility</strong> - Convert to plain text for screen readers</li>
+        <li><strong>Translation</strong> - Extract text for translation services</li>
+    </ul>
+    
+    <h3 style="color: #f1f5f9; margin: 1.5rem 0 1rem 0; font-size: 1.1rem;">Features</h3>
+    <p style="color: #e2e8f0; line-height: 1.7; margin-bottom: 1rem;">
+        Our PDF to text tool extracts text from all pages of your document and presents it in an editable preview. 
+        You can modify the text before downloading, or download the raw extracted text as a .txt file. 
+        All processing happens in your browser for complete privacy.
+    </p>
+    
+    <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1.5rem;">
+        Related tools: <a href="{% url 'pdf_to_word' %}" style="color: #22c55e;">PDF to Word</a> | 
+        <a href="{% url 'pdf_splitter' %}" style="color: #22c55e;">PDF Splitter</a> | 
+        <a href="{% url 'markdown_to_pdf' %}" style="color: #22c55e;">Markdown to PDF</a>
+    </p>
+</section>
+
+<!-- FAQ Section with Schema -->
+<section style="margin-top: 3rem;" id="faq">
+    <h2 style="color: #f1f5f9; margin-bottom: 1.5rem; font-size: 1.5rem;">Frequently Asked Questions</h2>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>How do I extract text from a PDF file?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Upload your PDF file and our tool will automatically extract all text content. You can preview, edit, and download the extracted text as a .txt file.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Can I edit the extracted text?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            Yes! The extracted text appears in an editable text area where you can make changes before downloading. This is perfect for correcting OCR errors or making quick edits.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Does this work with scanned PDFs?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            This tool works best with PDFs that have selectable text. Scanned PDFs (images of documents) may not have extractable text unless they were created with OCR (Optical Character Recognition).
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>What format is the downloaded file?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            The extracted text is downloaded as a plain text file (.txt) that can be opened in any text editor, word processor, or code editor.
+        </div>
+    </div>
+    
+    <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
+        <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+            <span>Is there a page limit?</span>
+            <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
+            There's no specific page limit, but larger PDFs with many pages may take longer to process depending on your device's capabilities.
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleFaq(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+    if (answer.style.display === 'none') {
+        answer.style.display = 'block';
+        icon.textContent = '−';
+    } else {
+        answer.style.display = 'none';
+        icon.textContent = '+';
+    }
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I extract text from a PDF file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your PDF file and our tool will automatically extract all text content. You can preview, edit, and download the extracted text as a .txt file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit the extracted text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! The extracted text appears in an editable text area where you can make changes before downloading. This is perfect for correcting OCR errors or making quick edits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work with scanned PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This tool works best with PDFs that have selectable text. Scanned PDFs (images of documents) may not have extractable text unless they were created with OCR (Optical Character Recognition)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What format is the downloaded file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The extracted text is downloaded as a plain text file (.txt) that can be opened in any text editor, word processor, or code editor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a page limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's no specific page limit, but larger PDFs with many pages may take longer to process depending on your device's capabilities."
+      }
+    }
+  ]
+}
 </script>
 {% endblock %}
