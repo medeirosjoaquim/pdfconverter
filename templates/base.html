@@ -4,6 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}I Hate PDF{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Free online PDF tools to split, merge, unlock, and convert PDF files. Fast, secure browser-based processing - no installation required.{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}pdf tools, free pdf, pdf splitter, pdf merger, pdf converter, online pdf editor{% endblock %}">
+    <meta name="author" content="I Hate PDF">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ihatepdf.cc{{ request.path }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ihatepdf.cc{{ request.path }}">
+    <meta property="og:title" content="{% block og_title %}I Hate PDF{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Free online PDF tools to split, merge, unlock, and convert PDF files.{% endblock %}">
+    <meta property="og:image" content="https://ihatepdf.cc/static/og-image.png">
+    <meta property="og:site_name" content="I Hate PDF">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ihatepdf.cc{{ request.path }}">
+    <meta property="twitter:title" content="{% block twitter_title %}I Hate PDF{% endblock %}">
+    <meta property="twitter:description" content="{% block twitter_description %}Free online PDF tools to split, merge, unlock, and convert PDF files.{% endblock %}">
+    <meta property="twitter:image" content="https://ihatepdf.cc/static/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+    
+    <!-- Schema.org WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "I Hate PDF",
+      "url": "https://ihatepdf.cc",
+      "description": "Free online PDF tools to split, merge, unlock, and convert PDF files.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://ihatepdf.cc/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    
+    <!-- SoftwareApplication Schema - Tool Specific -->
+    {% block schema_software %}{% endblock %}
+    
     <style>
         * {
             box-sizing: border-box;
@@ -11,16 +57,17 @@
             padding: 0;
         }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
             line-height: 1.6;
-            background: #f3f4f6;
+            background: #0d0c0b;
             min-height: 100vh;
-            color: #111827;
+            color: #c8c2ba;
         }
         nav {
-            background: #1a1a1a;
+            background: #131110;
             padding: 0.75rem 1rem;
-            border-bottom: 1px solid #374151;
+            border-bottom: 1px solid #2a2724;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -32,8 +79,12 @@
         .nav-brand {
             font-weight: 600;
             font-size: 1rem;
-            color: white;
+            color: #e6e0d8;
             white-space: nowrap;
+        }
+        .nav-brand a {
+            color: #e6e0d8;
+            text-decoration: none;
         }
         .nav-links {
             display: flex;
@@ -42,7 +93,7 @@
             justify-content: flex-end;
         }
         nav a {
-            color: #9ca3af;
+            color: #7a7570;
             text-decoration: none;
             font-weight: 500;
             font-size: 0.8rem;
@@ -52,7 +103,7 @@
             white-space: nowrap;
         }
         nav a:hover {
-            color: white;
+            color: #d8d2c8;
         }
         @media (max-width: 600px) {
             nav {
@@ -78,8 +129,8 @@
             max-width: 900px;
         }
         body:not(.converter-page) {
-            background: #0f172a;
-            color: #e2e8f0;
+            background: #0d0c0b;
+            color: #c8c2ba;
         }
         @media (max-width: 600px) {
             .container {
@@ -99,38 +150,33 @@
         }
         h1 {
             margin-bottom: 0.5rem;
-            color: #f1f5f9;
+            color: #f0ece5;
             font-size: 2rem;
             font-weight: 700;
         }
         h2 {
-            color: #f1f5f9;
+            color: #e6e0d8;
             font-weight: 600;
         }
         .subtitle {
-            color: #94a3b8;
+            color: #6b6560;
             margin-bottom: 2rem;
             font-size: 1.05rem;
         }
         .card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
+            background: #1b1916;
+            border: 1px solid #2d2a26;
+            border-top-color: #38342f;
+            border-radius: 10px;
             padding: 1.5rem;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 8px rgba(0, 0, 0, 0.45);
         }
         .card:hover {
-            border-color: #475569;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-        body:not(.converter-page) .card {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-        }
-        body:not(.converter-page) .card:hover {
-            border-color: #d1d5db;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: #221f1c;
+            border-color: #3f3b36;
+            border-top-color: #4d4840;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 20px rgba(0, 0, 0, 0.55);
         }
         .form-group {
             margin-bottom: 1.5rem;
@@ -139,17 +185,17 @@
             display: block;
             margin-bottom: 0.5rem;
             font-weight: 500;
-            color: #e2e8f0;
+            color: #c8c2ba;
         }
         input[type="file"] {
             display: block;
             width: 100%;
             padding: 1rem;
-            border: 2px dashed #475569;
+            border: 2px dashed #2d2a26;
             border-radius: 8px;
-            background: #0f172a;
+            background: #0d0c0b;
             cursor: pointer;
-            color: #94a3b8;
+            color: #7a7570;
             transition: border-color 0.2s, background 0.2s;
         }
         input[type="file"]:hover {
@@ -172,11 +218,11 @@
         }
         select {
             padding: 0.6rem 1rem;
-            border: 1px solid #475569;
+            border: 1px solid #2d2a26;
             border-radius: 6px;
             font-size: 0.95rem;
-            background: #1e293b;
-            color: #e2e8f0;
+            background: #1b1916;
+            color: #c8c2ba;
             cursor: pointer;
             transition: border-color 0.2s;
         }
@@ -220,37 +266,27 @@
             transform: scale(0.98);
         }
         button:disabled, .btn:disabled {
-            background: #475569;
+            background: #2d2a26;
+            color: #4a4540;
             cursor: not-allowed;
             transform: none;
         }
         .btn-secondary {
-            background: #475569;
-            color: #e2e8f0;
+            background: #252220;
+            color: #c8c2ba;
+            border: 1px solid #2d2a26;
         }
         .btn-secondary:hover:not(:disabled) {
-            background: #64748b;
+            background: #2e2b28;
         }
         .btn-outline {
             background: transparent;
-            border: 1px solid #475569;
-            color: #e2e8f0;
+            border: 1px solid #2d2a26;
+            color: #c8c2ba;
         }
         .btn-outline:hover {
-            background: #1e293b;
+            background: #1b1916;
             border-color: #22c55e;
-        }
-        body:not(.converter-page) .btn {
-            background: #22c55e;
-            border-radius: 4px;
-        }
-        body:not(.converter-page) .btn-secondary {
-            background: white;
-            color: #374151;
-            border: 1px solid #d1d5db;
-        }
-        body:not(.converter-page) .btn-secondary:hover {
-            border-color: #9ca3af;
         }
         .error {
             background: rgba(239, 68, 68, 0.1);
@@ -276,14 +312,14 @@
             display: none;
             text-align: center;
             padding: 1.5rem;
-            color: #94a3b8;
+            color: #7a7570;
         }
         .loading::before {
             content: '';
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 2px solid #475569;
+            border: 2px solid #2d2a26;
             border-top-color: #22c55e;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
@@ -296,13 +332,13 @@
         .file-list {
             margin-top: 1rem;
             padding: 1rem;
-            background: #0f172a;
+            background: #0d0c0b;
             border-radius: 8px;
             display: none;
-            border: 1px solid #334155;
+            border: 1px solid #2a2724;
         }
         .file-list strong {
-            color: #e2e8f0;
+            color: #c8c2ba;
             font-size: 0.9rem;
         }
         .file-list ul {
@@ -313,34 +349,34 @@
         }
         .file-list li {
             padding: 0.35rem 0;
-            color: #94a3b8;
+            color: #7a7570;
             font-size: 0.9rem;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid #1b1916;
         }
         .file-list li:last-child {
             border-bottom: none;
         }
         small {
-            color: #64748b;
+            color: #5a5550;
         }
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #1e293b;
+            background: #1b1916;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb {
-            background: #475569;
+            background: #3a3730;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
+            background: #4a4740;
         }
         .footer {
-            background: #1a1a1a;
-            color: #9ca3af;
+            background: #131110;
+            color: #5a5550;
             padding: 3rem 0 1.5rem;
             margin-top: 4rem;
         }
@@ -368,25 +404,25 @@
             gap: 0.75rem;
         }
         .footer-title {
-            color: white;
+            color: #c8c2ba;
             font-size: 0.95rem;
             font-weight: 600;
             margin-bottom: 0.5rem;
         }
         .footer-link {
-            color: #9ca3af;
+            color: #5a5550;
             text-decoration: none;
             font-size: 0.875rem;
             transition: color 0.2s;
         }
         .footer-link:hover {
-            color: white;
+            color: #c8c2ba;
         }
         .footer-bottom {
             max-width: 900px;
             margin: 2rem auto 0 auto;
             padding: 1.5rem 1.5rem 0;
-            border-top: 1px solid #374151;
+            border-top: 1px solid #2a2724;
             text-align: center;
         }
         .footer-bottom p {
@@ -397,13 +433,14 @@
 </head>
 <body>
     <nav>
-        <span class="nav-brand">I Hate PDF</span>
+        <span class="nav-brand"><a href="{% url 'index' %}">I Hate PDF</a></span>
         <div class="nav-links">
             <a href="{% url 'index' %}">Home</a>
             <a href="{% url 'pdf_splitter' %}">PDF Splitter</a>
             <a href="{% url 'pdf_mixer' %}">PDF Mixer</a>
             <a href="{% url 'pdf_password_remover' %}">Password Remover</a>
             <a href="{% url 'pdf_to_text' %}">PDF to Text</a>
+            <a href="{% url 'pdf_to_word' %}">PDF to Word</a>
             <a href="{% url 'markdown_to_pdf' %}">Markdown to PDF</a>
             <a href="{% url 'powerpoint_builder' %}">PowerPoint Builder</a>
         </div>
@@ -411,6 +448,37 @@
     <div class="container">
         {% block content %}{% endblock %}
     </div>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-title">Product</div>
+                <a href="{% url 'pdf_splitter' %}" class="footer-link">PDF Splitter</a>
+                <a href="{% url 'pdf_mixer' %}" class="footer-link">PDF Mixer</a>
+                <a href="{% url 'pdf_password_remover' %}" class="footer-link">Password Remover</a>
+            </div>
+            <div class="footer-section">
+                <div class="footer-title">Converters</div>
+                <a href="{% url 'pdf_to_text' %}" class="footer-link">PDF to Text</a>
+                <a href="{% url 'pdf_to_word' %}" class="footer-link">PDF to Word</a>
+                <a href="{% url 'markdown_to_pdf' %}" class="footer-link">Markdown to PDF</a>
+                <a href="{% url 'powerpoint_builder' %}" class="footer-link">PowerPoint Builder</a>
+            </div>
+            <div class="footer-section">
+                <div class="footer-title">Company</div>
+                <a href="{% url 'about' %}" class="footer-link">About Us</a>
+                <a href="{% url 'privacy_policy' %}" class="footer-link">Privacy Policy</a>
+            </div>
+            <div class="footer-section">
+                <div class="footer-title">Legal</div>
+                <a href="{% url 'privacy_policy' %}" class="footer-link">Terms of Service</a>
+                <a href="{% url 'privacy_policy' %}" class="footer-link">Cookie Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} I Hate PDF. Free online PDF tools. All rights reserved.</p>
+        </div>
+    </footer>
 
     {% block scripts %}{% endblock %}
 </body>
