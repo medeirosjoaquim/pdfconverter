@@ -1,6 +1,45 @@
 """Views for PDF splitter, PowerPoint builder, and PDF mixer."""
 
 import io
+import os
+from django.http import HttpResponse
+from django.conf import settings
+
+
+def sitemap(request):
+    """Serve sitemap.xml from static files."""
+    sitemap_path = os.path.join(settings.BASE_DIR, 'static', 'sitemap.xml')
+    try:
+        with open(sitemap_path, 'r') as f:
+            content = f.read()
+        return HttpResponse(content, content_type='application/xml')
+    except FileNotFoundError:
+        # Fallback sitemap if file doesn't exist
+        sitemap_content = '''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ihatepdf.cc/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/pdf-splitter/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/pdf-mixer/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/pdf-password-remover/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/pdf-to-text/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/pdf-to-word/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/markdown-to-pdf/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/powerpoint-builder/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/about/</loc><priority>0.5</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://ihatepdf.cc/privacy-policy/</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+</urlset>'''
+        return HttpResponse(sitemap_content, content_type='application/xml')
+
+
+def robots(request):
+    """Serve robots.txt."""
+    robots_content = '''User-agent: *
+Allow: /
+Disallow: /sessions/
+
+Sitemap: https://ihatepdf.cc/sitemap.xml
+'''
+    return HttpResponse(robots_content, content_type='text/plain')
 import json
 import zipfile
 import tempfile
