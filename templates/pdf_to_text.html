@@ -11,6 +11,19 @@
 {% block twitter_title %}Free PDF to Text Converter - Extract Text from PDF Online{% endblock %}
 {% block twitter_description %}Extract text from PDF files online for free. Convert PDF to editable text with preview and download options.{% endblock %}
 
+{% block schema_breadcrumb %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ihatepdf.cc/"},
+    {"@type": "ListItem", "position": 2, "name": "PDF to Text", "item": "https://ihatepdf.cc/pdf-to-text/"}
+  ]
+}
+</script>
+{% endblock %}
+
 {% block schema_software %}
 <script type="application/ld+json">
 {
@@ -355,17 +368,17 @@
     
     <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
         <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-            <span>How do I extract text from a PDF file?</span>
+            <span>How to convert PDF to text?</span>
             <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
-            Upload your PDF file and our tool will automatically extract all text content. You can preview, edit, and download the extracted text as a .txt file.
+            To convert PDF to text, upload your PDF file and our tool will automatically extract all text content from every page. You can preview the result, make edits in the text area, and download as a .txt file. The entire process is free and happens in your browser.
         </div>
     </div>
-    
+
     <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
         <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-            <span>Can I edit the extracted text?</span>
+            <span>Can I edit the extracted text before downloading?</span>
             <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
@@ -426,15 +439,15 @@ function toggleFaq(button) {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I extract text from a PDF file?",
+      "name": "How to convert PDF to text?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Upload your PDF file and our tool will automatically extract all text content. You can preview, edit, and download the extracted text as a .txt file."
+        "text": "To convert PDF to text, upload your PDF file and our tool will automatically extract all text content from every page. You can preview the result, make edits in the text area, and download as a .txt file. The entire process is free and happens in your browser."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I edit the extracted text?",
+      "name": "Can I edit the extracted text before downloading?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes! The extracted text appears in an editable text area where you can make changes before downloading. This is perfect for correcting OCR errors or making quick edits."
