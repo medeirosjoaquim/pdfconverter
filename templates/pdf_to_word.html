@@ -11,6 +11,19 @@
 {% block twitter_title %}Free PDF to Word Converter - Convert PDF to DOCX Online{% endblock %}
 {% block twitter_description %}Convert PDF files to editable Word documents (.docx) online for free. Preserves text, tables, and formatting.{% endblock %}
 
+{% block schema_breadcrumb %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ihatepdf.cc/"},
+    {"@type": "ListItem", "position": 2, "name": "PDF to Word", "item": "https://ihatepdf.cc/pdf-to-word/"}
+  ]
+}
+</script>
+{% endblock %}
+
 {% block schema_software %}
 <script type="application/ld+json">
 {
@@ -61,6 +74,16 @@
         <a href="{% url 'markdown_to_pdf' %}" style="color: #22c55e;">Markdown to PDF</a>
     </p>
 </section>
+{% endblock %}
+
+{% block breadcrumb_nav %}
+<nav aria-label="Breadcrumb" style="margin-bottom: 1rem;">
+    <ol style="display: flex; gap: 0.5rem; color: #64748b; font-size: 0.875rem; list-style: none; padding: 0;">
+        <li><a href="{% url 'index' %}" style="color: #22c55e; text-decoration: none;">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li style="color: #94a3b8;" aria-current="page">PDF to Word</li>
+    </ol>
+</nav>
 {% endblock %}
 
 {% block content %}
@@ -187,54 +210,54 @@
 <!-- FAQ Section with Schema -->
 <section style="margin-top: 3rem;" id="faq">
     <h2 style="color: #f1f5f9; margin-bottom: 1.5rem; font-size: 1.5rem;">Frequently Asked Questions</h2>
-    
+
     <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
         <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-            <span>How do I convert PDF to Word for free?</span>
+            <span>How do I convert a PDF to Word?</span>
             <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
-            Simply upload your PDF file and click the "Convert to Word" button. Our tool will instantly convert your PDF to an editable Microsoft Word document (.docx) that you can download and edit.
+            To convert a PDF to Word, upload your PDF file to our free converter and click "Convert to Word." The tool instantly transforms your PDF into an editable Microsoft Word document (.docx) that preserves text, tables, and formatting. No software installation or account required.
         </div>
     </div>
-    
+
     <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
         <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-            <span>Will the formatting be preserved?</span>
+            <span>How to convert PDF to Word without losing formatting?</span>
             <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
-            Yes, our converter preserves formatting including text styling, paragraphs, tables, and basic layout. However, complex layouts with multiple columns or intricate designs may require minor adjustments after conversion.
+            Our PDF to Word converter preserves formatting including text styling, paragraphs, tables, and layout. For best results, use PDFs with selectable text rather than scanned images. Complex layouts with multiple columns may need minor adjustments after conversion.
         </div>
     </div>
-    
+
     <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
         <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-            <span>Is this PDF to Word converter really free?</span>
+            <span>How do you convert a PDF to Word for free?</span>
             <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
-            Yes, our PDF to Word converter is 100% free with no hidden fees, watermarks, or registration required. Convert as many PDFs as you need without any limits.
+            Our PDF to Word converter is 100% free with no hidden fees, watermarks, or registration required. Simply upload your PDF, click convert, and download your editable Word document. Convert as many PDFs as you need without any limits.
         </div>
     </div>
-    
+
     <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
         <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-            <span>Can I edit the converted Word document?</span>
+            <span>Can I convert PDF to Word on my phone?</span>
             <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
-            Absolutely! The converted file is a standard Microsoft Word document (.docx) that you can edit in Microsoft Word, Google Docs, LibreOffice, or any other word processor that supports the .docx format.
+            Yes! Our PDF to Word converter works on any device with a web browser, including iPhone, Android, iPad, and tablets. No app download required. Just visit the page, upload your PDF, and convert it to an editable .docx file.
         </div>
     </div>
-    
+
     <div class="faq-item" style="margin-bottom: 1rem; border: 1px solid #334155; border-radius: 8px; overflow: hidden;">
         <button class="faq-question" onclick="toggleFaq(this)" style="width: 100%; padding: 1rem; background: #1e293b; color: #f1f5f9; border: none; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-            <span>Are my files secure during conversion?</span>
+            <span>Is it safe to convert PDF to Word online?</span>
             <span class="faq-icon">+</span>
         </button>
         <div class="faq-answer" style="display: none; padding: 1rem; background: #0f172a; color: #e2e8f0; line-height: 1.7;">
-            Yes, all conversions happen locally in your browser. Your PDF files are never uploaded to our servers, ensuring complete privacy and security for your sensitive documents.
+            Yes, all PDF to Word conversions happen locally in your browser. Your files are never uploaded to any server, ensuring complete privacy and security. This makes it safe to convert sensitive or confidential documents.
         </div>
     </div>
 </section>
@@ -261,42 +284,42 @@ function toggleFaq(button) {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I convert PDF to Word for free?",
+      "name": "How do I convert a PDF to Word?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Simply upload your PDF file and click the 'Convert to Word' button. Our tool will instantly convert your PDF to an editable Microsoft Word document (.docx) that you can download and edit."
+        "text": "To convert a PDF to Word, upload your PDF file to our free converter and click 'Convert to Word.' The tool instantly transforms your PDF into an editable Microsoft Word document (.docx) that preserves text, tables, and formatting. No software installation or account required."
       }
     },
     {
       "@type": "Question",
-      "name": "Will the formatting be preserved?",
+      "name": "How to convert PDF to Word without losing formatting?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, our converter preserves formatting including text styling, paragraphs, tables, and basic layout. However, complex layouts with multiple columns or intricate designs may require minor adjustments after conversion."
+        "text": "Our PDF to Word converter preserves formatting including text styling, paragraphs, tables, and layout. For best results, use PDFs with selectable text rather than scanned images. Complex layouts with multiple columns may need minor adjustments after conversion."
       }
     },
     {
       "@type": "Question",
-      "name": "Is this PDF to Word converter really free?",
+      "name": "How do you convert a PDF to Word for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, our PDF to Word converter is 100% free with no hidden fees, watermarks, or registration required. Convert as many PDFs as you need without any limits."
+        "text": "Our PDF to Word converter is 100% free with no hidden fees, watermarks, or registration required. Simply upload your PDF, click convert, and download your editable Word document. Convert as many PDFs as you need without any limits."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I edit the converted Word document?",
+      "name": "Can I convert PDF to Word on my phone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolutely! The converted file is a standard Microsoft Word document (.docx) that you can edit in Microsoft Word, Google Docs, LibreOffice, or any other word processor that supports the .docx format."
+        "text": "Yes! Our PDF to Word converter works on any device with a web browser, including iPhone, Android, iPad, and tablets. No app download required. Just visit the page, upload your PDF, and convert it to an editable .docx file."
       }
     },
     {
       "@type": "Question",
-      "name": "Are my files secure during conversion?",
+      "name": "Is it safe to convert PDF to Word online?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, all conversions happen locally in your browser. Your PDF files are never uploaded to our servers, ensuring complete privacy and security for your sensitive documents."
+        "text": "Yes, all PDF to Word conversions happen locally in your browser. Your files are never uploaded to any server, ensuring complete privacy and security. This makes it safe to convert sensitive or confidential documents."
       }
     }
   ]
