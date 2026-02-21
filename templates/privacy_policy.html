@@ -11,6 +11,19 @@
 {% block twitter_title %}Privacy Policy - I Hate PDF | How We Protect Your Data{% endblock %}
 {% block twitter_description %}Read the I Hate PDF Privacy Policy. Learn how we protect your data with client-side processing.{% endblock %}
 
+{% block schema_breadcrumb %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ihatepdf.cc/"},
+    {"@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://ihatepdf.cc/privacy-policy/"}
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <div style="max-width: 800px; margin: 0 auto; padding: 2rem;">
     <h1 style="color: #f1f5f9; margin-bottom: 1rem;">Privacy Policy</h1>
