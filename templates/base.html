@@ -50,6 +50,9 @@
     <!-- SoftwareApplication Schema - Tool Specific -->
     {% block schema_software %}{% endblock %}
     
+    <!-- Breadcrumb Schema -->
+    {% block schema_breadcrumb %}{% endblock %}
+    
     <style>
         * {
             box-sizing: border-box;
@@ -446,6 +449,7 @@
         </div>
     </nav>
     <div class="container">
+        {% block breadcrumb_nav %}{% endblock %}
         {% block content %}{% endblock %}
     </div>
     
