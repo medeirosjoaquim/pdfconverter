@@ -4,11 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: always
+    security_opt:
+      - no-new-privileges:true
     environment:
       - DJANGO_SETTINGS_MODULE=topowerpoint.settings
       - PYTHONUNBUFFERED=1
     ports:
-      - "8085:8000"
+      - "127.0.0.1:8085:8000"
     networks:
       - proxy-network
     volumes:
