@@ -1,0 +1,34 @@
+# Deploys THIS app on the VPS when `production` changes — no SSH, no manual pull + build.
+#
+# Runs on this repo's own GitHub Actions self-hosted runner ON the VPS
+# (installed by portfolio-ansible: tasks/10_github_runner.yml) which simply runs
+# the playbook's single-app deploy: fetch production -> docker compose up -d --build
+# -> wait until healthy. Deploy log: this repo's Actions tab.
+#
+# The workflow file comes from portfolio-ansible (files/ci/deploy.yml); change it
+# there and run scripts/install-deploy-workflow.sh — don't edit copies by hand.
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+# one deploy at a time per app; a newer push waits for the running deploy
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, vps, production]
+    timeout-minutes: 45
+    steps:
+      - name: Deploy via portfolio-ansible (playbooks/deploy.yml)
+        run: |
+          set -euo pipefail
+          cd /root/ansible
+          git pull --quiet --ff-only origin main
+          # vault password on the CLI: ansible.cfg points at a root-only file
+          venv/bin/ansible-playbook --vault-password-file "$HOME/.vault_pass" \
+            playbooks/deploy.yml -e app="${{ github.event.repository.name }}"
